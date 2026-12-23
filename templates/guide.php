@@ -48,6 +48,7 @@ $howTo = [
     'description' => $guide['metaDescription'],
     'step'        => $howToSteps,
 ];
+$guideSections = $guide['sections'] ?? [];
 
 $page = [
     'title'       => $guide['seoTitle'] !== '' ? $guide['seoTitle'] : $guide['title'],
@@ -59,7 +60,8 @@ $page = [
     ],
     'faq'      => $guide['faq'],
     'leadSlug' => $delegateSlug,
-    'jsonld'   => [$howTo],
+    // HowTo only for guides that really are a sequence of steps.
+    'jsonld'   => $howToSteps !== [] ? [$howTo] : [],
 ];
 
 require ROOT_DIR . '/partials/head.php';
@@ -82,7 +84,7 @@ require ROOT_DIR . '/partials/header.php';
     <div class="container stack">
       <p class="note guide-reviewed">
         <?= e(ui('guide.reviewed_prefix')) ?>
-        <?= e($guide['lastReviewed']) ?>. <?= e(ui('guide.orientativo')) ?>
+        <?= e($guide['lastReviewed']) ?>. <?= e($guide['note'] ?? ui('guide.orientativo')) ?>
       </p>
 
       <?php if ($guide['intro'] !== []): ?>
@@ -105,6 +107,22 @@ require ROOT_DIR . '/partials/header.php';
           <?php endforeach; ?>
         </ol>
       <?php endif; ?>
+
+      <?php foreach ($guideSections as $guideSection): ?>
+        <div class="prose mt-4">
+          <h2><?= e($guideSection['h2']) ?></h2>
+          <?php foreach ($guideSection['body'] as $guideParagraph): ?>
+            <p><?= e($guideParagraph) ?></p>
+          <?php endforeach; ?>
+        </div>
+        <?php if (!empty($guideSection['table'])): ?>
+          <?php $infoTable = $guideSection['table']; $infoTableLabel = $guideSection['h2']; ?>
+          <?php require ROOT_DIR . '/partials/info-table.php'; ?>
+        <?php endif; ?>
+      <?php endforeach; ?>
+
+      <?php $sourceList = $guide['sources'] ?? []; ?>
+      <?php require ROOT_DIR . '/partials/sources.php'; ?>
     </div>
   </section>
 

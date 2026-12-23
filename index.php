@@ -1,7 +1,8 @@
 <?php
 require __DIR__ . '/lib/bootstrap.php';
 $meta = page_meta('/');
-$page = ['title' => $meta['title'], 'description' => $meta['description'], 'path' => '/', 'faq' => $meta['faq']];
+$page = ['title' => $meta['title'], 'description' => $meta['description'], 'path' => '/', 'faq' => $meta['faq'],
+    'jsonld' => [['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => (string) site('name'), 'alternateName' => (string) site('domain'), 'url' => url('/'), 'inLanguage' => market_locale(), 'publisher' => ['@id' => url('/') . '#organization']]]];
 require ROOT_DIR . '/partials/head.php';
 require ROOT_DIR . '/partials/header.php';
 ?>
@@ -10,7 +11,7 @@ require ROOT_DIR . '/partials/header.php';
     <div class="container intro-grid">
       <div class="intro-copy">
         <p class="eyebrow">Electricidad y energía · Paraguay</p>
-        <h1>Su casa. Su negocio.<br><span>Una decisión más clara.</span></h1>
+        <h1>Electricidad en Paraguay.<br><span>Una decisión más clara.</span></h1>
         <p class="lead">¿Una falla, una instalación nueva o respaldo para sus equipos? Encuentre el tema, haga una primera estimación y prepare lo que necesita consultar.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#necesidad">Encontrar mi necesidad <span aria-hidden="true">↗</span></a><a class="intro-tool-link" href="/herramientas/">Usar las calculadoras <span aria-hidden="true">→</span></a></div>
         <div class="intro-foot"><span>Para hogares y negocios</span><span>Sin registro</span><span>Estimaciones orientativas</span></div>
@@ -38,6 +39,10 @@ require ROOT_DIR . '/partials/header.php';
   <section class="section section--surface" id="calculadoras"><div class="container">
     <div class="section-head section-head--split"><div><p class="eyebrow">Herramientas gratuitas</p><h2>Haga una primera cuenta.</h2></div><p class="section-head__aside">Resultados orientativos, sin registro.<br>El dimensionamiento final requiere evaluación.</p></div>
     <div class="grid grid--2"><?php foreach (content('tools') as $homeTool): ?><a class="card card--link" href="<?= e($homeTool['path']) ?>"><h3 class="card-title"><?= e($homeTool['navLabel']) ?></h3><p class="card__text"><?= e($homeTool['hero']['lead']) ?></p><span class="tool-card-action">Abrir calculadora →</span></a><?php endforeach; unset($homeTool); ?></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-head section-head--split"><div><p class="eyebrow">Guías</p><h2>Lo más consultado.</h2></div><p class="section-head__aside"><a href="/guias/">Ver todas las guías →</a></p></div>
+    <div class="grid grid--3"><?php foreach (array_slice(content('guias'), 0, 5, true) as $homeGuide): ?><a class="card card--link" href="<?= e($homeGuide['path']) ?>"><h3 class="card-title"><?= e($homeGuide['navLabel']) ?></h3><p class="card__text"><?= e($homeGuide['hero']['lead']) ?></p></a><?php endforeach; unset($homeGuide); ?><a class="card card--link" href="/blog/tarifa-ande-explicada/"><h3 class="card-title">Tarifa de la ANDE por kWh</h3><p class="card__text">Precio por faja de consumo, ejemplos en guaraníes y tarifa social.</p></a></div>
   </div></section>
   <section class="section" id="zonas"><div class="container">
     <div class="section-head section-head--split"><div><p class="eyebrow">Ubicación</p><h2>Información para su zona.</h2></div><p class="section-head__aside">Las páginas por ciudad son referencias.<br>No representan cobertura confirmada.</p></div>

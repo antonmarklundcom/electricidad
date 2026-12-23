@@ -77,12 +77,12 @@ return [
     ],
     [
         'slug'        => 'tarifa-ande-explicada',
-        'title'       => 'Cómo está armada la tarifa de la ANDE',
-        'seoTitle'    => 'Cómo está armada la tarifa ANDE',
-        'description' => 'La estructura por bloques de consumo y el IVA que forman la factura de '
-                       . 'la ANDE, para entender qué mueve el monto de un mes a otro.',
+        'title'       => 'Tarifa de la ANDE: cuánto cuesta el kWh en Paraguay',
+        'seoTitle'    => 'Tarifa ANDE 2026: precio por kWh',
+        'description' => 'Precio del kWh residencial de la ANDE por faja de consumo, con ejemplos en '
+                       . 'guaraníes, tarifa social y por qué un kWh de más encarece toda la factura.',
         'date'        => '2026-09-14',
-        'updated'     => null,
+        'updated'     => '2026-12-23',
         'tags'        => ['ANDE', 'Factura'],
         'service'     => 'medidor-ande-tramites',
     ],

@@ -1,7 +1,8 @@
 <?php
 /**
  * /blog/tarifa-ande-explicada/ — content lives in content/blog.php (index
- * record) y en $sections/$faq/$toolLink aquí.
+ * record) y en $sections/$faq/$toolLink/$sources aquí. Prices come from the ANDE's
+ * published tariff; recheck them when the ANDE publishes a new version.
  */
 
 require __DIR__ . '/../../lib/bootstrap.php';
@@ -10,108 +11,106 @@ $slug = 'tarifa-ande-explicada';
 
 $sections = [
     [
-        'h2'   => 'Por qué la factura no sube en línea recta',
-        'body' => [
-            'Muchas personas asumen que la factura de la ANDE sube proporcionalmente al consumo: '
-                . 'el doble de kWh, el doble de guaraníes. En realidad la tarifa residencial está '
-                . 'organizada por bloques de consumo, de modo que el precio por kWh puede cambiar '
-                . 'según en qué bloque cae cada tramo de energía consumida en el mes.',
-            'Eso explica por qué dos meses con consumos distintos no suben o bajan en la misma '
-                . 'proporción: no solo cambia cuánta energía se usó, sino en qué bloques de la '
-                . 'estructura tarifaria cayó ese consumo.',
+        'h2'    => 'Precio del kWh residencial',
+        'body'  => [
+            'La tarifa para viviendas en baja tensión, categoría 142, tiene seis fajas. Los precios son sin IVA y salen del Pliego de Tarifas N° 21, en la versión de noviembre de 2024 que publica la ANDE.',
+        ],
+        'table' => [
+            'head' => ['Consumo del mes', 'Precio por kWh, sin IVA'],
+            'rows' => [
+                ['0 a 50 kWh', 'G. 311,55'],
+                ['51 a 150 kWh', 'G. 349,89'],
+                ['151 a 300 kWh', 'G. 365,45'],
+                ['301 a 500 kWh', 'G. 403,82'],
+                ['501 a 1.000 kWh', 'G. 420,27'],
+                ['Más de 1.000 kWh', 'G. 435,51'],
+            ],
+            'note' => 'Consultado el 23 de diciembre de 2026. Según la prensa, en noviembre de 2026 la ANDE anunció que no reajustará la tarifa durante un año.',
         ],
     ],
     [
-        'h2'   => 'Qué es un bloque de consumo',
+        'h2'   => 'La ANDE no cobra por escalones',
         'body' => [
-            'La estructura por bloques divide el consumo mensual en tramos, y cada tramo puede '
-                . 'tener un valor por kWh distinto. Es un esquema habitual en tarifas eléctricas '
-                . 'residenciales de la región, pensado para que el costo por unidad de energía '
-                . 'refleje de forma distinta el consumo básico y el consumo por encima de cierto '
-                . 'umbral.',
-            'Los valores exactos de cada bloque, y los umbrales que los separan, los define la '
-                . 'ANDE y cambian según la categoría tarifaria del suministro; para el monto vigente '
-                . 'de cada bloque, consulte el pliego tarifario vigente de la ANDE, que es la fuente '
-                . 'oficial y actualizada.',
+            'Mucha gente cree que los primeros 50 kWh se cobran a un precio, los siguientes a otro, y así. No es así. El pliego dice que todo el consumo del mes se factura a un solo precio: el de la faja en la que cae el total.',
+            'Por eso el último kWh puede salir caro. Con 300 kWh, la energía cuesta G. 109.635. Con 301 kWh, todo pasa a G. 403,82 y la cuenta sube a G. 121.550. Son casi G. 12.000 más por un solo kWh.',
         ],
     ],
     [
-        'h2'   => 'El IVA y otros conceptos de la factura',
-        'body' => [
-            'Al valor de la energía consumida se suma el IVA, que es un impuesto sobre el monto '
-                . 'facturado y no parte de la tarifa eléctrica en sí. También pueden figurar cargos '
-                . 'fijos o conceptos administrativos según el tipo de suministro y la categoría del '
-                . 'medidor.',
-            'Por eso el total de la factura combina dos cosas distintas: la estructura tarifaria '
-                . 'por bloques que fija la ANDE, y los impuestos que se aplican sobre ese monto; '
-                . 'confundir ambos conceptos es una de las causas más comunes de no entender por qué '
-                . 'sube la factura.',
+        'h2'    => 'Cuánto se paga según el consumo',
+        'body'  => ['Estos ejemplos muestran solo el cargo por energía, sin IVA ni alumbrado público.'],
+        'table' => [
+            'head' => ['Consumo', 'Cuenta', 'Cargo por energía'],
+            'rows' => [
+                ['100 kWh', '100 × 349,89', 'G. 34.989'],
+                ['150 kWh', '150 × 349,89', 'G. 52.484'],
+                ['300 kWh', '300 × 365,45', 'G. 109.635'],
+                ['500 kWh', '500 × 403,82', 'G. 201.910'],
+                ['800 kWh', '800 × 420,27', 'G. 336.216'],
+            ],
         ],
     ],
     [
-        'h2'   => 'Categorías tarifarias: no toda factura es igual',
+        'h2'   => 'Qué más aparece en la factura',
         'body' => [
-            'La ANDE clasifica los suministros en categorías —residencial, comercial, industrial, '
-                . 'entre otras— y cada categoría tiene su propia estructura de bloques y sus propios '
-                . 'valores por kWh. Una vivienda y un local comercial con el mismo consumo en kWh no '
-                . 'necesariamente pagan el mismo monto, porque están en categorías distintas del '
-                . 'pliego tarifario.',
-            'Esa categoría figura en la factura y es un dato clave al comparar el consumo propio con '
-                . 'el de otra vivienda o negocio: sin saber en qué categoría está cada suministro, la '
-                . 'comparación entre dos facturas puede llevar a conclusiones equivocadas.',
+            'Al cargo por energía se suman el IVA y el alumbrado público. El alumbrado se calcula por metro de frente del inmueble: G. 427,14 o G. 482,88 por metro, según la potencia de las lámparas de la calle.',
+            'También hay un consumo mínimo. Si gasta muy poco, la ANDE factura igual entre 15 y 240 kWh, según la carga contratada. Una casa con carga de hasta 3 kW paga al menos 15 kWh.',
         ],
     ],
     [
-        'h2'   => 'Cómo afecta la estructura tarifaria a la autogeneración',
-        'body' => [
-            'Cuando una vivienda o un negocio instala paneles solares y se registra como '
-                . 'autogenerador ante la ANDE, conforme a la Ley 7599/2025 y su reglamentación '
-                . '(Decreto 6034/2026), la energía que deja de comprar a la red se valora también '
-                . 'según la estructura tarifaria vigente, no según un precio fijo asumido de '
-                . 'antemano.',
-            'Por eso, al estimar el ahorro de un sistema solar, conviene partir del pliego '
-                . 'tarifario vigente y de la categoría real del suministro, en lugar de un promedio '
-                . 'genérico que puede no corresponder al caso concreto.',
+        'h2'    => 'Tarifa social: quién paga menos',
+        'body'  => [
+            'La Ley 3480/2008 fija descuentos para hogares que cumplen sus requisitos y consumen hasta 300 kWh por mes. La conexión debe tener una llave limitadora de hasta 16 amperes. Se gestiona en la ANDE.',
+        ],
+        'table' => [
+            'head' => ['Consumo del mes', 'Descuento sobre la tarifa'],
+            'rows' => [
+                ['0 a 100 kWh', '75 %'],
+                ['101 a 200 kWh', '50 %'],
+                ['201 a 300 kWh', '25 %'],
+            ],
         ],
     ],
     [
-        'h2'   => 'Qué mirar en su propia factura',
+        'h2'   => 'Cómo bajar de faja',
         'body' => [
-            'La factura de la ANDE detalla el consumo del período en kWh, la categoría tarifaria '
-                . 'del suministro (residencial, comercial, entre otras) y el desglose de lo '
-                . 'facturado. Leer ese desglose, en lugar de mirar solo el total, es lo que permite '
-                . 'entender si el aumento vino de mayor consumo, de un cambio de bloque o de un '
-                . 'ajuste en el pliego tarifario.',
-            'Esa lectura también es el punto de partida para cualquier evaluación de ahorro '
-                . '—iluminación LED, autogeneración solar— porque el consumo real de la factura es '
-                . 'el dato con el que se calcula cuánto se puede reducir.',
+            'Mire cuántos kWh gastó y cuánto le falta para la faja de abajo. Si está en 320, reducir 20 kWh abarata los otros 300. Una hora menos por día de aire acondicionado puede alcanzar.',
+            'Los comercios y las industrias tienen otras categorías, con una tarifa única o con precios distintos según el horario. La categoría figura en su factura.',
+            'Si piensa en paneles solares, calcule el ahorro con el precio de su faja actual y con el de la faja a la que pasaría.',
         ],
     ],
 ];
 
 $faq = [
     [
-        'q' => '¿Por qué la factura sube más que proporcional al consumo?',
-        'a' => 'Porque la tarifa está organizada por bloques de consumo, y el kWh consumido en un '
-             . 'bloque más alto puede tener un valor distinto al del bloque anterior.',
+        'q' => '¿Cuánto cuesta el kWh en Paraguay?',
+        'a' => 'Para una vivienda, entre G. 311,55 y G. 435,51 sin IVA, según el consumo total del mes. Un hogar que gasta entre 151 y 300 kWh paga G. 365,45 por cada uno.',
     ],
     [
-        'q' => '¿Dónde se consulta el valor exacto de cada bloque?',
-        'a' => 'En el pliego tarifario vigente de la ANDE, que es la fuente oficial para los '
-             . 'montos y umbrales actualizados de cada categoría.',
+        'q' => '¿Por qué subió tanto mi factura si consumí casi lo mismo?',
+        'a' => 'Puede haber pasado de faja. Al superar 150, 300 o 500 kWh, el precio más alto se aplica a todo el consumo del mes. Compare también cuántos días cubre cada factura.',
     ],
     [
-        'q' => '¿El IVA forma parte de la tarifa eléctrica?',
-        'a' => 'No: es un impuesto que se aplica sobre el monto facturado, separado de la '
-             . 'estructura de bloques que define el valor de la energía consumida.',
+        'q' => '¿Los precios de la tabla incluyen IVA?',
+        'a' => 'No. El IVA se suma en la factura, junto con el alumbrado público y los otros conceptos.',
     ],
 ];
 
 $toolLink = [
-    'path'  => '/herramientas/consumo-electrico/',
-    'label' => 'Estime su consumo mensual',
-    'text'  => 'Sume los artefactos de su casa y compare el consumo estimado con lo que figura en '
-             . 'su factura de la ANDE.',
+    [
+        'path'  => '/guias/factura-ande-consulta-nis/',
+        'label' => 'Consulte su factura con el NIS',
+        'text'  => 'Dónde encontrar el número y qué canales oficiales de la ANDE usar.',
+    ],
+    [
+        'path'  => '/herramientas/consumo-electrico/',
+        'label' => 'Estime su consumo mensual',
+        'text'  => 'Sume los artefactos de su casa y vea en qué faja cae.',
+    ],
+];
+
+$sources = [
+    ['label' => 'ANDE, Pliego de Tarifas N° 21, versión actualizada de noviembre de 2024 (PDF)', 'url' => 'https://www.ande.gov.py/docs/tarifas/Pliego%20de%20Tarifas%20Nro%2021%20-%20Version%20Actualizada%2027-11-2024.pdf'],
+    ['label' => 'Ahendu: factura de la ANDE y anuncio de tarifa sin reajuste (noviembre de 2026)', 'url' => 'https://ahendu.com.py/economia/factura-ande'],
 ];
 
 require ROOT_DIR . '/templates/article.php';

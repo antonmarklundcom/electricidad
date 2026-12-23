@@ -95,6 +95,21 @@ return [
     '/electricista/' => [
         'sections' => [
             [
+                'h2' => 'Pida el carnet de matrícula',
+                'body' => [
+                    'La ANDE matricula a los electricistas por categorías, de la A a la E. Para obtenerla rinden un examen que incluye el reglamento de baja tensión. La categoría A exige un título de ingeniero electricista, electrotécnico o electromecánico.',
+                    'Quien aprueba recibe un carnet. Pídalo antes de contratar, sobre todo para un tablero, un aumento de carga o una obra nueva.',
+                ],
+            ],
+            [
+                'h2' => 'Cinco preguntas antes de contratar',
+                'body' => [
+                    '¿Está matriculado y en qué categoría? ¿La visita tiene costo y se descuenta del trabajo? ¿Quién compra los materiales y de qué marca son?',
+                    '¿Qué garantía da y la pone por escrito? ¿Qué pasa si al abrir la pared aparece algo que no estaba previsto?',
+                    'Con las respuestas compare dos o tres presupuestos por el mismo trabajo. El más barato suele dejar algo afuera.',
+                ],
+            ],
+            [
                 'h2' => 'Ubicaciones de referencia',
                 'body' => [
                     'Las ciudades listadas ayudan a ubicar el tema de su consulta. No hay una red, agenda ni costos de traslado confirmados para estos lugares.',

@@ -32,7 +32,8 @@
 
 declare(strict_types=1);
 
-return [
+// The most searched guides live in content/guias/destacadas.php and list first.
+return array_merge(require __DIR__ . '/guias/destacadas.php', [
 
     'que-hacer-cuando-se-corta-la-luz' => [
         'path'            => '/guias/que-hacer-cuando-se-corta-la-luz/',
@@ -93,7 +94,7 @@ return [
                 'title' => 'Decida si es un corte de la ANDE o de su instalación',
                 'body'  => ['Si solo su casa está sin luz y ve una llave disparada en el tablero, el '
                     . 'problema es interno. Si toda la cuadra está sin luz, es un corte de la ANDE y '
-                    . 'conviene reportarlo por sus canales.'],
+                    . 'conviene reportarlo: teléfono 160, WhatsApp 0962 160 160 o Mi ANDE, con su NIS.'],
             ],
             [
                 'title' => 'Llame a un electricista si el corte es interno y se repite',
@@ -137,7 +138,7 @@ return [
             'text'  => 'Si los cortes en su zona son frecuentes, la calculadora estima el generador '
                     . 'según los equipos que quiere mantener andando.',
         ],
-        'related' => ['por-que-salta-el-disyuntor', 'senales-de-una-instalacion-electrica-peligrosa', 'como-elegir-un-generador'],
+        'related' => ['por-que-salta-el-disyuntor', 'reclamo-ande-electrodomesticos-quemados', 'inversor-12v-a-220v'],
     ],
 
     'por-que-salta-el-disyuntor' => [
@@ -233,7 +234,7 @@ return [
         ],
         'relatedService' => 'tablero-electrico-disyuntores',
         'toolLink' => null,
-        'related' => ['senales-de-una-instalacion-electrica-peligrosa', 'que-hacer-cuando-se-corta-la-luz', 'como-pedir-aumento-de-carga-ande'],
+        'related' => ['disyuntor-diferencial-y-llave-termica', 'que-hacer-cuando-se-corta-la-luz', 'como-pedir-aumento-de-carga-ande'],
     ],
 
     'senales-de-una-instalacion-electrica-peligrosa' => [
@@ -330,7 +331,7 @@ return [
         ],
         'relatedService' => 'mantenimiento-electrico',
         'toolLink'       => null,
-        'related' => ['por-que-salta-el-disyuntor', 'que-hacer-cuando-se-corta-la-luz', 'como-pedir-aumento-de-carga-ande'],
+        'related' => ['disyuntor-diferencial-y-llave-termica', 'ducha-electrica-consumo-y-proteccion', 'como-pedir-aumento-de-carga-ande'],
     ],
 
     'como-leer-la-factura-de-ande' => [
@@ -341,7 +342,7 @@ return [
         'metaDescription' => 'Qué significa cada dato de la factura de la ANDE: NIS, período, lectura '
                            . 'anterior y actual, consumo en kWh, cargos e IVA, explicado campo por '
                            . 'campo.',
-        'lastReviewed'    => '2026-09-24',
+        'lastReviewed'    => '2026-12-23',
         'hero' => [
             'eyebrow' => 'Guías',
             'h1'      => '¿Cómo se lee la factura de la ANDE?',
@@ -384,8 +385,8 @@ return [
             ],
             [
                 'title' => 'Revise los cargos que componen el monto',
-                'body'  => ['La factura suma distintos cargos además del consumo (cargo fijo, '
-                    . 'energía, y otros conceptos según la categoría del suministro). Los montos '
+                'body'  => ['La factura suma distintos cargos además del consumo (energía, '
+                    . 'alumbrado público y otros conceptos según el suministro). Los montos '
                     . 'exactos de cada cargo son los que fija la ANDE, así que consulte el detalle '
                     . 'vigente directamente en su factura o con la ANDE.'],
             ],
@@ -414,8 +415,8 @@ return [
             ],
             [
                 'q' => '¿Cuánto voy a pagar según mi consumo?',
-                'a' => 'Los montos por kWh y los cargos fijos los define la ANDE y pueden cambiar; '
-                    . 'consulte el monto vigente directamente en su factura o con la ANDE.',
+                'a' => 'La ANDE aplica a todo el consumo el precio de la faja en la que cae el total del '
+                    . 'mes. Vea los precios y ejemplos en nuestro artículo sobre la tarifa de la ANDE.',
             ],
             [
                 'q' => '¿Sirve la factura para saber si me conviene instalar paneles solares?',
@@ -430,7 +431,7 @@ return [
             'text'  => 'Cargue sus equipos y la calculadora estima el consumo en kWh y una '
                     . 'referencia del monto de la factura.',
         ],
-        'related' => ['como-pedir-aumento-de-carga-ande', 'cuanto-cuesta-instalar-paneles-solares-en-paraguay', 'autogeneracion-ley-7599-que-cambia'],
+        'related' => ['factura-ande-consulta-nis', 'cuanto-cuesta-instalar-paneles-solares-en-paraguay', 'autogeneracion-ley-7599-que-cambia'],
     ],
 
     'como-pedir-aumento-de-carga-ande' => [
@@ -622,7 +623,7 @@ return [
             'text'  => 'Cargue los equipos que quiere mantener andando y la calculadora estima la '
                     . 'potencia en kVA.',
         ],
-        'related' => ['que-hacer-cuando-se-corta-la-luz', 'cuanto-cuesta-instalar-paneles-solares-en-paraguay', 'autogeneracion-ley-7599-que-cambia'],
+        'related' => ['inversor-12v-a-220v', 'que-hacer-cuando-se-corta-la-luz', 'cuanto-cuesta-instalar-paneles-solares-en-paraguay'],
     ],
 
     'cuanto-cuesta-instalar-paneles-solares-en-paraguay' => [
@@ -827,4 +828,4 @@ return [
         'related' => ['cuanto-cuesta-instalar-paneles-solares-en-paraguay', 'como-leer-la-factura-de-ande', 'como-pedir-aumento-de-carga-ande'],
     ],
 
-];
+]);

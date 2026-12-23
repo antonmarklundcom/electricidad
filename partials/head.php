@@ -67,7 +67,8 @@ $htmlLang    = $page['lang'] ?? market_locale();
 
 <link rel="preload" href="<?= e(asset('/assets/fonts/onest-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?= e(asset('/assets/fonts/bricolage-grotesque-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= e(asset('/assets/css/site.css')) ?>">
+<?php /* Git deploys serve the repository as is: prefer the minified copy when present. */ ?>
+<link rel="stylesheet" href="<?= e(asset(is_file(ROOT_DIR . '/assets/css/site.min.css') ? '/assets/css/site.min.css' : '/assets/css/site.css')) ?>">
 
 <?php foreach (seo_jsonld($page) as $block): ?>
 <script type="application/ld+json"><?= json_ld($block) ?></script>

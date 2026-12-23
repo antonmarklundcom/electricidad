@@ -60,7 +60,7 @@ return [
         'path' => '/segmentos/comercio-y-locales/',
         'kind' => 'rubro',
         'navLabel' => 'Comercios y locales',
-        'seoTitle' => 'Electricista para comercios en Asunción',
+        'seoTitle' => 'Electricista para comercios y locales',
         'metaDescription' => 'Electricidad para comercios: heladeras y luces en el mismo circuito, tableros que quedaron chicos e iluminación que gasta de más. Qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
@@ -167,11 +167,11 @@ return [
         'path' => '/segmentos/industria-y-depositos/',
         'kind' => 'rubro',
         'navLabel' => 'Industria y depósitos',
-        'seoTitle' => 'Electricista para industria y depósitos',
+        'seoTitle' => 'Electricista industrial y para depósitos',
         'metaDescription' => 'Electricidad en industria y depósitos: maquinaria nueva, aumento de carga ante la ANDE e iluminación de galpones. Qué revisar y qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
-            'h1' => 'Electricista para industria y depósitos',
+            'h1' => 'Electricista industrial y para depósitos',
             'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'instalacion-electrica-comercial',

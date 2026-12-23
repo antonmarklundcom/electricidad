@@ -27,3 +27,12 @@ are research questions, not currently available offers. Recheck dates and legisl
 | 9 | Solar financing partner: bank/financiera name, rate, term, down payment, required documents | service `paneles-solares-en-cuotas` (today it names no lender and says "consulte las condiciones vigentes") | the partner's own product sheet, once signed (plan.md §5 #16) |
 | 10 | Maintenance-plan prices and visit frequency per equipment set (tablero, generador, paneles, UPS) | service `planes-de-mantenimiento` (today "se cotiza según los equipos incluidos") | Anton / partner crews' price list |
 | 11 | Travel cost and minimum project size for Pedro Juan Caballero, Villarrica, Concepción and the Chaco | zone pages `/electricista/<ciudad>/` (today: quoted by WhatsApp, installation in a coordinated trip) | Anton / partner crews |
+
+## Checked on 2026-12-23
+
+- Row 1: residential prices, single price for the whole month's use, public lighting, minimum use and social-tariff discounts were read in the ANDE's Pliego 21 (version of November 2024). Used in `blog/tarifa-ande-explicada`. The earlier text described progressive blocks and was wrong.
+- Row 2: press (Ahendu, November 2026) reports no tariff change for one year. Recheck by November 2027 or when the ANDE publishes a new version.
+- Damage claims for appliances: ANDE form `Averia electrodomesticos.pdf` (undated; it lists requirements and exclusions).
+- Electrician licence: ANDE `requisitos_examen_de_matriculacion_de_electricstas.pdf` (categories A to E, card).
+- ANDE outage channels 160 and WhatsApp 0962 160 160: ABC Color, June 2025 and March 2026. The ANDE's own service pages show a CAPTCHA and were not opened.
+- Search volumes: Google Keyword Planner exports for Paraguay in Anton's Keyword Library (`ande factura` 22,200 and `ande nis` 14,800 a month).

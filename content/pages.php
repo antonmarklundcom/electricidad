@@ -58,9 +58,9 @@ $pages = [
     ],
 
     '/precios/' => [
-        'title'       => 'Cómo cotizamos',
-        'description' => 'Qué revisar en una cotización de electricidad: alcance, materiales, mano de obra, evaluación, traslado y condiciones. No hay precios confirmados.',
-        'h1'          => 'Cómo cotizamos',
+        'title'       => 'Presupuesto de electricista: qué revisar',
+        'description' => 'Qué debe incluir el presupuesto de un electricista en Paraguay: alcance, materiales, mano de obra, visita, traslado y garantía, y qué preguntar antes de aceptar.',
+        'h1'          => 'Presupuesto de un electricista: qué revisar',
         'lead'        => 'Qué debe quedar claro antes de aprobar una cotización.',
         'stub'        => false,
         'changefreq'  => 'monthly',
@@ -119,10 +119,15 @@ $pages = [
     ],
 
     '/electricista/' => [
-        'title'       => 'Electricista en Asunción y Gran Asunción',
-        'description' => 'Información por ciudad para consultas de electricidad: Asunción y otras zonas de Paraguay. La presencia de una página no confirma cobertura de atención.',
-        'h1'          => 'Electricista en Asunción y Gran Asunción',
-        'lead'        => 'Elija su ciudad como referencia. La cobertura debe confirmarse con un prestador.',
+        'title'       => 'Electricista en Asunción: cómo elegir uno',
+        'description' => 'Cómo elegir un electricista en Asunción y Gran Asunción: qué es la matrícula de la ANDE, qué preguntar antes de contratar y qué pedir por escrito.',
+        'h1'          => 'Electricista en Asunción y Gran Asunción: cómo elegir uno',
+        'lead'        => 'Qué pedir, qué preguntar y cómo comprobar la matrícula antes de abrirle la puerta a alguien.',
+        'faq' => [
+            ['q' => '¿Cómo sé si un electricista está matriculado?', 'a' => 'Pídale el carnet. La ANDE toma un examen y entrega un carnet que acredita al electricista matriculado y su categoría. Ante la duda, consulte en la ANDE.'],
+            ['q' => '¿Este sitio envía electricistas?', 'a' => 'No. Electricidad PY ofrece orientación y no tiene una red de prestadores ni cobertura confirmada. Esta página le ayuda a elegir y a comparar.'],
+            ['q' => '¿Qué hago si es una urgencia?', 'a' => 'Con olor a quemado o chispas, baje la llave general si puede hacerlo sin riesgo y aléjese. Si el problema está en la calle o en la red, avise a la ANDE al 160.'],
+        ],
         'stub'        => false,
         'changefreq'  => 'monthly',
         'priority'    => '0.8',
