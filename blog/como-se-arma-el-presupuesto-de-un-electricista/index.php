@@ -30,9 +30,9 @@ $sections = [
                 . 'que trabajar. Esa visita es la que permite pasar de una idea general —"quiero '
                 . 'instalar un aire acondicionado"— a un alcance concreto, con los circuitos y '
                 . 'protecciones que realmente hacen falta.',
-            'Un presupuesto serio se arma por WhatsApp antes de la visita, sin cargo, y solo si el '
-                . 'caso lo requiere se coordina una visita de diagnóstico en el lugar, cuyo eventual '
-                . 'costo se informa antes de ir, nunca después.',
+            'En trabajos simples, unas fotos y una buena descripción pueden alcanzar para una '
+                . 'primera estimación. Si hace falta una visita de diagnóstico, pregunte antes si '
+                . 'tiene costo y si se descuenta del trabajo.',
         ],
     ],
     [
@@ -77,8 +77,8 @@ $sections = [
                 . 'ignorarla.',
             'Cuando aparece un imprevisto, corresponde informarlo antes de continuar, con el ajuste '
                 . 'de alcance y de costo explicado, no como un cargo sorpresa en la factura final. Al '
-                . 'terminar el trabajo, el electricista entrega un informe escrito con garantía por '
-                . 'escrito de lo realizado.',
+                . 'terminar el trabajo, pida por escrito el detalle de lo realizado y las condiciones '
+                . 'de garantía.',
         ],
     ],
     [

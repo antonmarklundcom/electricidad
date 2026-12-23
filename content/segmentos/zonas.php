@@ -49,7 +49,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Asunción?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -99,7 +99,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en San Lorenzo?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -149,7 +149,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Luque?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -199,7 +199,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Fernando de la Mora?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -249,7 +249,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Lambaré?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -299,7 +299,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Capiatá?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -349,7 +349,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Ñemby?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -399,7 +399,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Mariano Roque Alonso?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -449,7 +449,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Villa Elisa?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -499,7 +499,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Limpio?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -550,7 +550,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Ciudad del Este?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -601,7 +601,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Encarnación?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -652,7 +652,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Coronel Oviedo?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -703,7 +703,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Pedro Juan Caballero?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -754,7 +754,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Villarrica?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -805,7 +805,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Concepción?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],
@@ -856,7 +856,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Hay un electricista de Electricidad PY en Chaco?',
-                'a' => 'No hay un prestador ni cobertura confirmados desde esta versión. La ubicación no implica disponibilidad de atención.',
+                'a' => 'No hay un prestador ni cobertura confirmados desde este sitio. La ubicación no implica disponibilidad de atención.',
             ],
         ],
     ],

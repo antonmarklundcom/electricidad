@@ -77,8 +77,8 @@ $sections = [
             'El trámite de autogeneración ante la ANDE, habilitado por la Ley 7599/2025 y su '
                 . 'reglamentación (Decreto 6034/2026), también forma parte del cálculo cuando el '
                 . 'sistema inyecta excedentes a la red; los pasos y las condiciones de esa inyección '
-                . 'los define la reglamentación de la ANDE, y ese trámite se gestiona junto con el '
-                . 'cliente.',
+                . 'los define la reglamentación, así que conviene aclarar en la cotización quién '
+                . 'gestiona ese trámite.',
         ],
     ],
 ];

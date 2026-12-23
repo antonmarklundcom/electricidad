@@ -13,6 +13,7 @@ $page = [
     'title'       => $meta['title'],
     'description' => $meta['description'],
     'path'        => '/profesionales/',
+    'noindex'     => !empty($meta['noindex']),
     'breadcrumbs' => [['label' => ui('nav.partners'), 'path' => '/profesionales/']],
 ];
 

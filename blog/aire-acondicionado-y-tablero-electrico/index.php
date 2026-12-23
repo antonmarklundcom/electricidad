@@ -76,11 +76,11 @@ $sections = [
     [
         'h2'   => 'Qué queda documentado después de la instalación',
         'body' => [
-            'Al terminar, corresponde un informe escrito con garantía por escrito de lo realizado: '
+            'Al terminar, conviene pedir un informe escrito de lo realizado y las condiciones de garantía: '
                 . 'qué circuito se instaló, qué protección se sumó y qué se verificó en el tablero. '
                 . 'Ese documento sirve tanto para un reclamo de garantía del equipo como para '
                 . 'cualquier trabajo eléctrico futuro en la misma casa.',
-            'El presupuesto, además, detalla materiales y mano de obra por separado, de forma que '
+            'El presupuesto, además, debería detallar materiales y mano de obra por separado, de forma que '
                 . 'quede claro qué parte corresponde al circuito eléctrico y qué parte a la '
                 . 'instalación del equipo en sí.',
         ],

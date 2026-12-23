@@ -7,7 +7,7 @@ const root=resolve(import.meta.dirname,'..');
 const routes=execFileSync(process.env.PHP_BINARY || 'php',[resolve(root,'deploy/routes.php')],{encoding:'utf8'}).trim().split(/\r?\n/).map(x=>x.split('\t'));
 let pages=0,links=0;
 for(const [path,status] of routes) {
-  if(status!=='200' || /robots|sitemap/.test(path))continue;
+  if(status!=='200' || /robots|sitemap|version/.test(path))continue;
   const html=await (await fetch(base+path,{headers:{Connection:'close'}})).text();
   const matches=[...html.matchAll(/href="(https:\/\/wa\.me\/[^\"]+)"/g)];
   assert.ok(matches.length,path+' must have WhatsApp contact');pages++;

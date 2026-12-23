@@ -14,8 +14,8 @@
  *                        through templates/page-stub.php, is marked noindex and
  *                        stays out of sitemap.php. The phase that writes the
  *                        page sets this to false.
- *   noindex      bool    the page exists but is not a URL of its own (/404).
- *                        Excluded from sitemap.php and from the route contract.
+ *   noindex      bool    kept out of search and of sitemap.php: /404, and pages
+ *                        with nothing to offer yet (/profesionales/).
  *   changefreq   string  sitemap hint
  *   priority     string  sitemap hint
  *
@@ -36,8 +36,8 @@ $pages = [
         'h1'          => '',
         'lead'        => '',
         'faq' => [
-            ['q' => '¿Electricidad PY realiza los trabajos?', 'a' => 'Esta versión ofrece orientación, guías y calculadoras. El operador y los prestadores para recibir consultas todavía están pendientes de confirmación.'],
-            ['q' => '¿Preparar el resumen envía mis datos?', 'a' => 'No. En el modo de preparación el texto queda en su navegador, sin envío, cuenta ni reserva. Usted decide con quién compartirlo.'],
+            ['q' => '¿Electricidad PY realiza los trabajos?', 'a' => 'Electricidad PY ofrece orientación, guías y calculadoras. No publica una red de prestadores ni una cobertura confirmada: el trabajo se acuerda directamente con el profesional que usted elija.'],
+            ['q' => '¿Preparar el resumen envía mis datos?', 'a' => 'No. El texto queda en su navegador, sin envío, cuenta ni reserva. Usted decide con quién compartirlo.'],
             ['q' => '¿Hay atención urgente o 24 horas?', 'a' => 'No hay disponibilidad urgente ni atención 24 horas confirmada. No espere una respuesta de este sitio ante un riesgo inmediato.'],
             ['q' => '¿Las calculadoras dan un presupuesto?', 'a' => 'No. Producen estimaciones orientativas; un prestador debe evaluar el caso y confirmar equipos, instalación y precio.'],
             ['q' => '¿Hay cuotas o planes de mantenimiento?', 'a' => 'Hay información para preparar estas consultas. No se ofrecen créditos, cuotas ni contratos de mantenimiento con condiciones confirmadas.'],
@@ -113,6 +113,7 @@ $pages = [
         'h1'          => 'Para electricistas y proveedores',
         'lead'        => 'La propuesta de colaboración y la recepción de profesionales están pendientes de confirmación.',
         'stub'        => false,
+        'noindex'     => true, // Nothing to offer yet: index it when the terms exist.
         'changefreq'  => 'monthly',
         'priority'    => '0.5',
     ],
@@ -139,7 +140,7 @@ $pages = [
 
     '/privacidad/' => [
         'title'       => 'Política de privacidad',
-        'description' => 'Qué datos personales recogemos en el formulario y por WhatsApp, para qué los usamos y cómo pedir su acceso, corrección o eliminación.',
+        'description' => 'Qué pasa con sus datos en electricidad.com.py: el resumen queda en su navegador, cómo funciona el contacto por WhatsApp y qué registra el alojamiento.',
         'h1'          => 'Política de privacidad',
         'lead'        => 'Cómo tratamos los datos que nos confía.',
         'stub'        => false,

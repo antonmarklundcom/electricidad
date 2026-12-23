@@ -13,5 +13,8 @@ function contact_ready(): bool
 
 function publication_ready(): bool
 {
-    return cfg('PUBLICATION_READY', '0') === '1';
+    // Committed decision in content/site.php; config.php may override it ('0' hides
+    // the site again). Hostinger re-clones the web root on every deploy, so a
+    // switch that lived only in config.php would be lost with the next merge.
+    return cfg('PUBLICATION_READY', site('published') === true ? '1' : '0') === '1';
 }

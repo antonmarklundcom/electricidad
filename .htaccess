@@ -20,6 +20,11 @@ DirectoryIndex index.php index.html
   #   RewriteRule ^$ /privacidad/? [R=301,L]
   #   RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
 
+  # --- one host -----------------------------------------------------------
+  # www answered 200 with its own canonical: two copies of every page.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
   # --- generated text endpoints -------------------------------------------
   RewriteRule ^sitemap\.xml$ /sitemap.php [L]
   RewriteRule ^robots\.txt$  /robots.php  [L]

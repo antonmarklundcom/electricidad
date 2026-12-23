@@ -109,7 +109,7 @@ return [
         'zones_lead'    => 'Estas páginas son referencias por ubicación. No equivalen a cobertura confirmada.',
 
         'unsure_title' => '¿No sabe qué necesita?',
-        'unsure_text'  => 'Mándenos una foto del tablero o del problema y le decimos qué corresponde.',
+        'unsure_text'  => 'Escríbanos por WhatsApp con el problema y la zona, o empiece por las guías y las calculadoras.',
     ],
 
     // The panel at the foot of the homepage hero. Labels only: no amounts, no
@@ -177,7 +177,7 @@ return [
         'title'        => 'Electricista y energía, en un solo lugar.',
         'lead'         => 'Encuentre el tema y los datos útiles para consultar.',
         'unsure_title' => '¿No sabe qué necesita?',
-        'unsure_text'  => 'Mándenos una foto del problema y le decimos qué corresponde.',
+        'unsure_text'  => 'Escríbanos por WhatsApp con el problema y la zona, o empiece por las guías y las calculadoras.',
         'unsure_cta'   => 'Escribirnos',
     ],
 
@@ -289,11 +289,11 @@ return [
 
     // Segment landing pages (content/segmentos.php).
     'segment' => [
-        'traps_title'  => 'Los problemas que más vemos',
-        'bundle_title' => 'Encuentre el tema de su consulta para usted',
+        'traps_title'  => 'Problemas frecuentes',
+        'bundle_title' => 'Temas relacionados',
         'other_zones'  => 'Otras zonas de referencia',
         'form_eyebrow' => 'Prepare su consulta',
-        'form_lead'    => 'Cuéntenos qué necesita y dónde; le respondemos por WhatsApp con un presupuesto.',
+        'form_lead'    => 'Anote qué necesita y dónde. El resumen queda en su navegador y le sirve para pedir presupuestos.',
     ],
 
     // Shared microcopy across the tool pages. Calculator-specific labels live in
@@ -311,7 +311,7 @@ return [
     // Shared microcopy across the guide pages.
     'guide' => [
         'reviewed_prefix'       => 'Revisado el',
-        'orientativo'           => 'Es una guía general. La electricidad es peligrosa: ante la duda, no toque y consúltenos.',
+        'orientativo'           => 'Es una guía general. La electricidad es peligrosa: ante la duda, no toque y consulte a un electricista.',
         'delegate_eyebrow'      => 'Que lo haga un electricista',
         'delegate_title'        => 'Prepare una consulta sobre este tema',
         'delegate_lead' => 'Prepare el tema y su zona para consultar con un profesional.',

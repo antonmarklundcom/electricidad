@@ -39,7 +39,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -76,7 +76,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Electricista a domicilio en Asunción',
-        'metaDescription' => 'Instalación eléctrica residencial: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Instalación eléctrica en casa nueva o reforma: tablero, circuitos, tomas y puesta a tierra. Qué debe incluir el trabajo y qué datos preparar.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Electricista a domicilio en Asunción y Central',
@@ -125,7 +125,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -161,7 +161,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Cambio de tablero eléctrico y disyuntores',
-        'metaDescription' => 'Cambio y reforma de tablero eléctrico: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Cuándo cambiar el tablero eléctrico, qué protecciones lleva y qué incluye el trabajo: disyuntores por circuito, diferencial, rotulado y pruebas.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Cambio de tablero eléctrico y disyuntores',
@@ -207,7 +207,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -244,7 +244,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Reparación de cortocircuitos en Asunción',
-        'metaDescription' => 'Reparación de cortocircuitos y fallas eléctricas: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Cortocircuitos, fugas y sobrecargas: cómo describir la falla sin tocar nada, qué incluye el diagnóstico y qué queda fuera de la reparación.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Reparación de cortocircuitos y fallas eléctricas',
@@ -289,7 +289,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -325,7 +325,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Instalación de puesta a tierra Asunción',
-        'metaDescription' => 'Puesta a tierra: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Puesta a tierra: para qué sirve la jabalina, qué se verifica en una instalación existente y qué preguntar antes de contratar el trabajo.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Instalación y revisión de puesta a tierra',
@@ -371,7 +371,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -406,7 +406,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Instalación eléctrica aire acondicionado',
-        'metaDescription' => 'Instalación eléctrica para aire acondicionado: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Circuito propio para el aire acondicionado: sección de cable, disyuntor y capacidad del tablero según los BTU. Qué incluye y qué preguntar.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Instalación eléctrica para aire acondicionado',
@@ -450,7 +450,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -491,7 +491,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Instalación de iluminación LED Asunción',
-        'metaDescription' => 'Cambio de iluminación a LED: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Pasar la iluminación a LED en casa o en un local: qué se revisa en bocas y llaves, qué incluye el trabajo y qué datos ayudan a cotizar.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Cambio de iluminación a LED',
@@ -536,7 +536,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -576,7 +576,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Cableado eléctrico para obra nueva',
-        'metaDescription' => 'Cableado eléctrico para obra nueva: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Instalación eléctrica en obra nueva, etapa por etapa: circuitos según el plano, canalización, tablero, puesta a tierra y pruebas finales.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Cableado eléctrico para obra nueva',
@@ -624,7 +624,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -659,7 +659,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Electricista para locales y comercios',
-        'metaDescription' => 'Instalación eléctrica comercial: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Instalación eléctrica para un local o comercio: circuitos por tipo de carga, monofásico o trifásico y qué equipos no pueden quedar sin luz.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Instalación eléctrica para locales y comercios',
@@ -705,7 +705,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -740,7 +740,7 @@ return [
         'cluster' => 'electricista',
         'parent' => null,
         'seoTitle' => 'Mantenimiento eléctrico preventivo',
-        'metaDescription' => 'Mantenimiento eléctrico preventivo: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Qué se revisa en un mantenimiento eléctrico preventivo: tablero, conexiones, diferencial y puesta a tierra, y qué debe figurar en el informe.',
         'hero' => [
             'eyebrow' => 'Servicios',
             'h1' => 'Mantenimiento eléctrico preventivo',
@@ -787,7 +787,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',

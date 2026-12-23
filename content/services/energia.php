@@ -9,7 +9,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'Paneles solares en Paraguay: presupuesto',
-        'metaDescription' => 'Paneles solares: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Paneles solares para casa o negocio en Paraguay: qué debe detallar un presupuesto, qué datos de su factura preparar y qué suele cotizarse aparte.',
         'hero' => [
             'eyebrow' => 'Energía solar',
             'h1' => 'Paneles solares con presupuesto a medida',
@@ -54,7 +54,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -96,7 +96,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'Generadores eléctricos en Paraguay',
-        'metaDescription' => 'Generadores: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Generador para casa o comercio: qué equipos respaldar, cómo se define la potencia en kVA, transferencia automática o manual y qué incluye instalarlo.',
         'hero' => [
             'eyebrow' => 'Energía de respaldo',
             'h1' => 'Generadores con transferencia automática',
@@ -143,7 +143,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -185,7 +185,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'UPS y estabilizadores en Paraguay',
-        'metaDescription' => 'UPS y estabilizadores: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'UPS o estabilizador para computadoras, internet y equipos sensibles: diferencias, potencia en VA, minutos de respaldo y qué incluye la instalación.',
         'hero' => [
             'eyebrow' => 'Protección eléctrica',
             'h1' => 'UPS y estabilizadores para equipos sensibles',
@@ -231,7 +231,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -273,7 +273,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'Cargador de auto eléctrico en casa',
-        'metaDescription' => 'Cargadores para vehículos eléctricos: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Instalar un cargador de auto eléctrico en casa: circuito dedicado, protecciones, potencia contratada y qué datos del vehículo preparar.',
         'hero' => [
             'eyebrow' => 'Movilidad eléctrica',
             'h1' => 'Cargador de auto eléctrico instalado con seguridad',
@@ -318,7 +318,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -360,7 +360,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'Baterías de respaldo en Paraguay',
-        'metaDescription' => 'Baterías de respaldo: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Baterías con inversor para seguir con luz durante un corte: cómo elegir las cargas críticas, calcular horas de autonomía y qué pedir en la cotización.',
         'hero' => [
             'eyebrow' => 'Energía de respaldo',
             'h1' => 'Baterías de respaldo para sus cargas críticas',
@@ -405,7 +405,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -447,7 +447,7 @@ return [
         'cluster' => 'energia',
         'parent' => null,
         'seoTitle' => 'Trámites de medidor ANDE en Paraguay',
-        'metaDescription' => 'Trámites de medidor ante la ANDE: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'metaDescription' => 'Aumento de carga, cambio de categoría o autogeneración ante la ANDE: qué documentos reunir, qué cargo se paga a la ANDE y qué se cotiza aparte.',
         'hero' => [
             'eyebrow' => 'Trámites eléctricos',
             'h1' => 'Trámites de medidor ante la ANDE',
@@ -493,7 +493,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -534,8 +534,8 @@ return [
         'navLabel' => 'Planes de mantenimiento',
         'cluster' => 'energia',
         'parent' => null,
-        'seoTitle' => 'Plan de mantenimiento anual en Paraguay',
-        'metaDescription' => 'Planes de mantenimiento: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'seoTitle' => 'Mantenimiento eléctrico programado',
+        'metaDescription' => 'Mantenimiento programado de tablero, generador, paneles y UPS: qué equipos y tareas acordar, con qué frecuencia y qué dejar por escrito.',
         'hero' => [
             'eyebrow' => 'Mantenimiento programado',
             'h1' => 'Mantenimiento programado: defina el alcance',
@@ -570,7 +570,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',
@@ -606,8 +606,8 @@ return [
         'navLabel' => 'Paneles solares en cuotas',
         'cluster' => 'energia',
         'parent' => 'paneles-solares',
-        'seoTitle' => 'Paneles solares a cuotas en Paraguay',
-        'metaDescription' => 'Paneles solares en cuotas: qué consultar, alcance posible y datos útiles. Disponibilidad, cobertura y condiciones a confirmar.',
+        'seoTitle' => 'Financiar paneles solares: qué pedir',
+        'metaDescription' => 'Antes de financiar paneles solares: qué pedir por escrito al banco o a la financiera y cómo comparar la cuota con el ahorro. Sin oferta de crédito.',
         'hero' => [
             'eyebrow' => 'Energía solar',
             'h1' => 'Financiación solar: prepare sus preguntas',
@@ -642,7 +642,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Electricidad PY ofrece este trabajo ahora?',
-                'a' => 'No hay un operador ni una cobertura de atención confirmados para recibir pedidos desde esta versión. Esta página sirve para preparar la consulta.',
+                'a' => 'No. Este sitio ofrece orientación y no tiene una red de prestadores ni una cobertura confirmada. La página sirve para preparar la consulta y comparar propuestas.',
             ],
             [
                 'q' => '¿Qué información conviene preparar?',

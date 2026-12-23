@@ -79,7 +79,7 @@ $sections = [
                 . 'además de un arranque de prueba cada cierto tiempo durante el resto del año, para '
                 . 'que la batería no llegue descargada al momento en que realmente se necesita el '
                 . 'equipo.',
-            'Cada visita queda documentada en un informe escrito con lo revisado y lo corregido, de '
+            'Conviene que cada visita quede documentada por escrito, con lo revisado y lo corregido, de '
                 . 'forma que quede un historial del equipo y no dependa de la memoria de quién lo usó '
                 . 'la última vez.',
             'Ese historial también sirve para anticipar reemplazos: una batería que ya viene con '

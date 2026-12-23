@@ -54,7 +54,7 @@ require ROOT_DIR . '/partials/header.php';
       <?php endforeach; ?>
       <?php unset($clIndex, $clGroup, $clItemIndex, $clItem); ?>
       <p class="note">Si marcó que algo no está bien, no lo toque: baje la llave general si hay olor a quemado o
-        chispas, y escríbanos con una foto.</p>
+        chispas, y llame a un electricista.</p>
     </div>
   </section>
 
@@ -62,8 +62,8 @@ require ROOT_DIR . '/partials/header.php';
     <div class="container split split--top">
       <div class="stack">
         <p class="eyebrow">Revisión antes del verano</p>
-        <h2>¿Algún punto no le cerró? Lo revisamos.</h2>
-        <p class="lead">Mándenos qué ítems marcó y una foto del tablero: le cotizamos la revisión por WhatsApp.</p>
+        <h2>¿Algún punto no le cerró? Prepare la consulta.</h2>
+        <p class="lead">Anote qué ítems marcó y qué equipos usa. Con esa lista es más fácil pedir una revisión y comparar cotizaciones.</p>
       </div>
       <div>
         <?php

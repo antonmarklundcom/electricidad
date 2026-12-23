@@ -58,8 +58,8 @@ return [
                 . 'reglamentación, además, los excedentes se pueden inyectar a la red de la ANDE como '
                 . 'autogenerador, lo que mejora el retorno de un sistema conectado a la red.',
             'El resultado es un punto de partida: la orientación del techo, las sombras, el tipo de '
-                . 'estructura y si quiere baterías cambian el diseño. Por eso, con este resultado, le '
-                . 'armamos un presupuesto con fotos de su techo y sus facturas.',
+                . 'estructura y si quiere baterías cambian el diseño. Por eso conviene '
+                . 'llevar este resultado, fotos del techo y sus facturas a quien le cotice.',
         ],
         'faq' => [
             [
@@ -82,8 +82,8 @@ return [
             [
                 'q' => '¿Cuánto cuesta el sistema que me da la calculadora?',
                 'a' => 'Depende de la marca de los paneles y el inversor, la estructura y si lleva baterías. '
-                     . 'Mándenos el resultado y sus facturas por WhatsApp y le enviamos un presupuesto '
-                     . 'detallado, sin cargo.',
+                     . 'Lleve el resultado y sus facturas a la consulta, y pida un presupuesto que '
+                     . 'detalle equipos e instalación por separado.',
             ],
         ],
         'related'       => ['paneles-solares', 'baterias-respaldo', 'medidor-ande-tramites'],
@@ -120,7 +120,7 @@ return [
                 . 'autonomía le da el tanque.',
             'Lo que la calculadora no ve es la instalación: un generador bien elegido pero conectado sin '
                 . 'una llave de transferencia puede dañar equipos o poner en riesgo a los técnicos de la '
-                . 'ANDE. Por eso la cotización incluye el tablero de transferencia manual o automática.',
+                . 'ANDE. Por eso la cotización debe incluir el tablero de transferencia manual o automática.',
         ],
         'faq' => [
             [

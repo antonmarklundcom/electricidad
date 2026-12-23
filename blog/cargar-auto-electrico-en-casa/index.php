@@ -77,10 +77,9 @@ $sections = [
     [
         'h2'   => 'Qué queda documentado al terminar',
         'body' => [
-            'Como en cualquier trabajo eléctrico, la instalación del cargador se cotiza con '
-                . 'presupuesto por WhatsApp antes de la visita y con materiales y mano de obra '
-                . 'detallados por separado. Al finalizar corresponde un informe escrito con garantía '
-                . 'por escrito, que detalla el circuito instalado y las protecciones sumadas.',
+            'Como en cualquier trabajo eléctrico, conviene pedir una cotización con materiales y '
+                . 'mano de obra detallados por separado. Al finalizar, pida un informe escrito con el '
+                . 'circuito instalado, las protecciones sumadas y las condiciones de garantía.',
             'Ese documento es útil no solo como respaldo del trabajo, sino como referencia para '
                 . 'cualquier mantenimiento futuro del circuito o para una eventual ampliación, si más '
                 . 'adelante se suma un segundo vehículo eléctrico a la casa.',

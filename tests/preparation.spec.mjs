@@ -10,7 +10,7 @@ try {
     for(const path of ['/', '/servicios/tablero-electrico-disyuntores/', '/contacto/', '/herramientas/cuanto-solar-necesito/', '/servicios/paneles-solares-en-cuotas/']) {
       assert.equal((await page.goto(base+path)).status(),200);
       assert.equal(await page.locator('h1').count(),1);
-      assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+      assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/^index, follow/);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),path+' overflow at '+width);
       assert.ok(await page.locator('a[href^="https://wa.me/595992279599"]').count()>0);
       const current=page.locator('.breadcrumbs [aria-current=page]');

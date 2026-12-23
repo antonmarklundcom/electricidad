@@ -7,11 +7,11 @@ return [
         'kind' => 'rubro',
         'navLabel' => 'Hogar',
         'seoTitle' => 'Electricista para el hogar',
-        'metaDescription' => 'Hogar: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Electricidad en el hogar: tablero sobrecargado, falta de puesta a tierra y aire acondicionado en circuito compartido. Qué revisar y qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
             'h1' => 'Electricista para el hogar',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'instalacion-electrica-residencial',
         'bundle' => [
@@ -52,7 +52,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],
@@ -61,11 +61,11 @@ return [
         'kind' => 'rubro',
         'navLabel' => 'Comercios y locales',
         'seoTitle' => 'Electricista para comercios en Asunción',
-        'metaDescription' => 'Comercios y locales: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Electricidad para comercios: heladeras y luces en el mismo circuito, tableros que quedaron chicos e iluminación que gasta de más. Qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
             'h1' => 'Electricista para comercios y locales',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'instalacion-electrica-comercial',
         'bundle' => [
@@ -106,7 +106,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],
@@ -115,11 +115,11 @@ return [
         'kind' => 'rubro',
         'navLabel' => 'Edificios y consorcios',
         'seoTitle' => 'Electricista para consorcios',
-        'metaDescription' => 'Edificios y consorcios: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Electricidad en edificios y consorcios: tablero general, bombas de agua e iluminación de áreas comunes. Problemas frecuentes y qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
             'h1' => 'Electricista para edificios y consorcios',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'mantenimiento-electrico',
         'bundle' => [
@@ -159,7 +159,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],
@@ -168,11 +168,11 @@ return [
         'kind' => 'rubro',
         'navLabel' => 'Industria y depósitos',
         'seoTitle' => 'Electricista para industria y depósitos',
-        'metaDescription' => 'Industria y depósitos: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Electricidad en industria y depósitos: maquinaria nueva, aumento de carga ante la ANDE e iluminación de galpones. Qué revisar y qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
             'h1' => 'Electricista para industria y depósitos',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'instalacion-electrica-comercial',
         'bundle' => [
@@ -213,7 +213,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],
@@ -222,11 +222,11 @@ return [
         'kind' => 'rubro',
         'navLabel' => 'Campo y estancias',
         'seoTitle' => 'Electricista para campo y estancias',
-        'metaDescription' => 'Campo y estancias: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Electricidad en campo y estancias: caídas de tensión en líneas largas, bombas de agua y sistemas solares off-grid. Qué revisar y qué consultar.',
         'hero' => [
             'eyebrow' => 'Para su rubro',
             'h1' => 'Electricista para campo y estancias',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'paneles-solares',
         'bundle' => [
@@ -267,7 +267,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],

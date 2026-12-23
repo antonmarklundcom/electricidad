@@ -22,7 +22,7 @@ $routes = [];
    200 even while their content belongs to a later phase. '/404' is excluded:
    it is rendered by 404.php, not by a route of its own. */
 foreach (content('pages') as $path => $meta) {
-    if (!empty($meta['noindex'])) {
+    if ($path === '/404') {
         continue;
     }
     $routes[$path] = 200;
