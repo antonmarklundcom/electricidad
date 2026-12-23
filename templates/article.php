@@ -7,6 +7,8 @@
  *
  *   $slug      string  required — looked up in content/blog.php
  *   $sections  array   [['h2' => ..., 'body' => string[], 'items'? => [...]]]
+ *                       a section may add 'table' (see partials/info-table.php)
+ *   $sources   array   optional [['label' => ..., 'url' => ...], ...]
  *   $faq       array   optional [['q' => ..., 'a' => ...], ...]
  *   $toolLink  array   optional calculator callout(s) rendered right after the
  *                       article body: either one ['path' => '/herramientas/<slug>/',
@@ -137,8 +139,14 @@ require ROOT_DIR . '/partials/header.php';
                 <?php endforeach; ?>
               </ul>
             <?php endif; ?>
+            <?php if (!empty($articleSection['table'])): ?>
+              <?php $infoTable = $articleSection['table']; $infoTableLabel = $articleSection['h2'] ?? ''; ?>
+              <?php require ROOT_DIR . '/partials/info-table.php'; ?>
+            <?php endif; ?>
           </div>
         <?php endforeach; ?>
+        <?php $sourceList = $sources ?? []; ?>
+        <?php require ROOT_DIR . '/partials/sources.php'; ?>
       </div>
     </section>
   <?php endif; ?>

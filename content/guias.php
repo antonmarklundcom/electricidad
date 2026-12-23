@@ -384,8 +384,8 @@ return [
             ],
             [
                 'title' => 'Revise los cargos que componen el monto',
-                'body'  => ['La factura suma distintos cargos además del consumo (cargo fijo, '
-                    . 'energía, y otros conceptos según la categoría del suministro). Los montos '
+                'body'  => ['La factura suma distintos cargos además del consumo (energía, '
+                    . 'alumbrado público y otros conceptos según el suministro). Los montos '
                     . 'exactos de cada cargo son los que fija la ANDE, así que consulte el detalle '
                     . 'vigente directamente en su factura o con la ANDE.'],
             ],
@@ -414,8 +414,8 @@ return [
             ],
             [
                 'q' => '¿Cuánto voy a pagar según mi consumo?',
-                'a' => 'Los montos por kWh y los cargos fijos los define la ANDE y pueden cambiar; '
-                    . 'consulte el monto vigente directamente en su factura o con la ANDE.',
+                'a' => 'La ANDE aplica a todo el consumo el precio de la faja en la que cae el total del '
+                    . 'mes. Vea los precios y ejemplos en nuestro artículo sobre la tarifa de la ANDE.',
             ],
             [
                 'q' => '¿Sirve la factura para saber si me conviene instalar paneles solares?',

@@ -70,8 +70,8 @@ return [
             ],
             [
                 'q' => '¿Conviene cubrir el 100 % del consumo?',
-                'a' => 'No siempre. Cubrir alrededor del 80 % suele dar el mejor retorno, porque la parte '
-                     . 'más cara de la factura es la que corresponde a los consumos más altos. Depende de '
+                'a' => 'No siempre. Cubrir alrededor del 80 % suele dar el mejor retorno, porque la ANDE '
+                     . 'cobra todo el consumo al precio de su faja: al bajar de faja, cada kWh cuesta menos. Depende de '
                      . 'su tarifa, de su techo y de si piensa inyectar excedentes a la red.',
             ],
             [

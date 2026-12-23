@@ -2132,11 +2132,20 @@ a.industries__item:focus-visible {
   overflow-x: auto;
 }
 
+.stack > *,
+.prose > * {
+  min-width: 0;
+}
+
 .compare-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--t-small);
   min-width: 560px;
+}
+
+.compare-table--narrow {
+  min-width: 0;
 }
 
 .compare-table th,
