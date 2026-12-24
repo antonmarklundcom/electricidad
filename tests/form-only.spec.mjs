@@ -13,12 +13,12 @@ const open={LEADS_ENABLED:'1',OPERATOR_NAME:'Operador Sintético',RESPONDE_URL:'
 let crm,site,browser,checks=0;
 const ok=(value,message)=>{assert.ok(value,message);checks++;};
 try {
-  crm=await mockResponde(8879);site=await fixtureSite(8878,open);
+  crm=await mockResponde(8879);site=await fixtureSite(open);
   const get=async path=>(await fetch(site.base+path,{headers:{Connection:'close'}})).text();
 
   // Form open, not proven yet: the numbers are still there.
   let html=await get('/contacto/');
-  ok(html.includes('wa.me/595992279599'),'numbers stay until HIDE_PHONE');ok(html.includes('action="/enviar.php"'));
+  ok(html.includes('wa.me/595992279599'),'numbers stay until HIDE_PHONE; got '+html.length+' characters: '+html.replace(/\s+/g,' ').slice(0,300));ok(html.includes('action="/enviar.php"'));
 
   await site.configure({...open,HIDE_PHONE:'1'});
   for(const path of [...pages,'/esta-pagina-no-existe/']) {
@@ -51,7 +51,11 @@ try {
     await page.locator('.quote-fab, .site-header__actions .btn--primary').locator('visible=true').first().click();
     if(width>768)await page.waitForURL('**/contacto/#formulario');
     await page.goto(site.base+'/contacto/#formulario');
-    ok(await page.locator('#formulario').evaluate(el=>el.getBoundingClientRect().top<window.innerHeight),'the link lands on the form');
+    // Scrolling is smooth, so wait for it: the form must end up in view and clear of the sticky header.
+    const place=()=>page.evaluate(()=>({top:Math.round(document.querySelector('#formulario').getBoundingClientRect().top),header:Math.round(document.querySelector('[data-header]').getBoundingClientRect().bottom),height:window.innerHeight}));
+    let at=await place();
+    for(let i=0;i<50&&!(at.top>=at.header-1&&at.top<at.height*.6);i++){await page.waitForTimeout(100);at=await place();}
+    ok(at.top>=at.header-1&&at.top<at.height*.6,'the link lands on the form at '+width+': '+JSON.stringify(at));
     const form=page.locator('#formulario form');
     await form.locator('label.chip',{hasText:'Tablero o disyuntores'}).click();
     await form.locator('select[name=ciudad]').selectOption('Luque');

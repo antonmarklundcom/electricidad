@@ -14,7 +14,7 @@ let crm,site,checks=0;
 const ok=(value,message)=>{assert.ok(value,message);checks++;};
 const is=(a,b,message)=>{assert.equal(a,b,message);checks++;};
 try {
-  crm=await mockResponde(8877);site=await fixtureSite(8876,settings);
+  crm=await mockResponde(8877);site=await fixtureSite(settings);
   const base=site.base;const log=join(site.priv,'logs','leads.log');
   const post=(extra={},headers={})=>drained(fetch(base+'/enviar.php',{method:'POST',headers:{Accept:'application/json',Origin:base,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({name:'Synthetic fixture',phone:'0981000999',message:'Caso sintético',service:'paneles-solares',value_tier:'C',ciudad:'Luque',urgencia:'hoy',inmueble:'comercio',source_page:'/servicios/paneles-solares/',idempotency_key:'fixture-unique',...extra}),redirect:'manual'}));
   const refused=async(extra,headers)=>(await (await post(extra,headers)).json()).error;
