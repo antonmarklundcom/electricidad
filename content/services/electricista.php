@@ -405,7 +405,7 @@ return [
         'navLabel' => 'Aire acondicionado',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Aire acondicionado: instalación eléctrica',
+        'seoTitle' => 'Aire acondicionado: conexión eléctrica',
         'metaDescription' => 'Circuito propio para el aire acondicionado: sección de cable, disyuntor y capacidad del tablero según los BTU. Qué incluye y qué preguntar.',
         'hero' => [
             'eyebrow' => 'Servicios',

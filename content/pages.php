@@ -119,7 +119,7 @@ $pages = [
     ],
 
     '/electricista/' => [
-        'title'       => 'Electricista en Asunción: cómo elegir uno',
+        'title'       => 'Electricista en Asunción: cómo elegir',
         'description' => 'Cómo elegir un electricista en Asunción y Gran Asunción: qué es la matrícula de la ANDE, qué preguntar antes de contratar y qué pedir por escrito.',
         'h1'          => 'Electricista en Asunción y Gran Asunción: cómo elegir uno',
         'lead'        => 'Qué pedir, qué preguntar y cómo comprobar la matrícula antes de abrirle la puerta a alguien.',
