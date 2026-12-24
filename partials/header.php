@@ -81,22 +81,26 @@ $navLeadSlug    = current_lead_slug() ?? '';
       </ul>
 
       <div class="nav-drawer-cta">
-        <a class="btn btn--whatsapp" href="<?= e($navWhatsapp ?? '/contacto/') ?>"
-           <?= $navWhatsapp ? 'rel="noopener" data-wa-trigger aria-controls="wa-menu" aria-expanded="false"' : '' ?>
+        <?php if ($navWhatsapp !== null): ?>
+        <a class="btn btn--whatsapp" href="<?= e($navWhatsapp) ?>"
+           rel="noopener" data-wa-trigger aria-controls="wa-menu" aria-expanded="false"
            data-service="<?= e($navLeadSlug) ?>">
-          <?= e($navWhatsapp ? ui('cta.whatsapp_long') : ui('cta.contact')) ?>
+          <?= e(ui('cta.whatsapp_long')) ?>
         </a>
-        <a class="btn btn--primary" href="/contacto/"><?= e(ui('cta.quote')) ?></a>
+        <?php endif; ?>
+        <a class="btn btn--primary" href="<?= e(contact_path()) ?>"><?= e(ui('cta.quote')) ?></a>
       </div>
     </div>
 
     <div class="site-header__actions">
-      <a class="btn btn--secondary" href="<?= e($navWhatsapp ?? '/contacto/') ?>"
-         <?= $navWhatsapp ? 'rel="noopener" data-wa-trigger aria-controls="wa-menu" aria-expanded="false"' : '' ?>
+      <?php if ($navWhatsapp !== null): ?>
+      <a class="btn btn--secondary" href="<?= e($navWhatsapp) ?>"
+         rel="noopener" data-wa-trigger aria-controls="wa-menu" aria-expanded="false"
          data-service="<?= e($navLeadSlug) ?>">
-        <?= e($navWhatsapp ? ui('cta.whatsapp') : ui('cta.contact')) ?>
+        <?= e(ui('cta.whatsapp')) ?>
       </a>
-      <a class="btn btn--primary" href="/contacto/"><?= e(ui('cta.quote')) ?></a>
+      <?php endif; ?>
+      <a class="btn btn--primary" href="<?= e(contact_path()) ?>"><?= e(ui('cta.quote')) ?></a>
     </div>
 
   </div>

@@ -116,6 +116,8 @@
     var button = form.querySelector("[data-submit]");
     var ok = form.querySelector("[data-form-ok]");
     var error = form.querySelector("[data-form-error]");
+    var errorText = form.querySelector("[data-form-error-text]");
+    var errorDefault = errorText ? errorText.textContent : "";
     var label = button ? button.textContent : "";
     var sending = false;
 
@@ -182,6 +184,10 @@
         })
         .catch(function (failure) {
           if (error) {
+            /* The handler names the field it refused; anything else is a delivery problem. */
+            if (errorText) {
+              errorText.textContent = errorText.getAttribute("data-" + failure.message) || errorDefault;
+            }
             error.hidden = false;
             error.setAttribute('tabindex', '-1');
             error.focus();

@@ -1,8 +1,8 @@
 <?php
 /**
- * Lead handler. The browser posts here; this file posts to VenderCRM with the
- * site's API key. The key never reaches the page — that is the whole reason
- * this indirection exists (vendercrm-lead-capture skill, rule 1).
+ * Lead handler. The browser posts here; this file posts to Responde with the
+ * site's business key (lib/responde.php). The key never reaches the page — that
+ * is the whole reason this indirection exists.
  *
  * Contract, consumed by partials/lead-form.php and by the tool pages:
  *
@@ -29,7 +29,8 @@
  *   the same thank-you server-side — so the form works with JavaScript
  *   disabled.
  *
- * INTAKE: explicit enablement, a named operator and configured CRM are required.
+ * INTAKE: see contact_ready(): enablement, a named operator, Responde and the
+ * private folder for the lead log are all required.
  * Missing setup returns 503 without storing a lead. A CRM delivery failure
  * preserves a private record but returns an error, never a booking or receipt.
  *
@@ -42,7 +43,6 @@ require __DIR__ . '/lib/bootstrap.php';
 
 const LEAD_RATE_MAX     = 5;     // submissions per IP …
 const LEAD_RATE_WINDOW  = 600;   // … per 10 minutes
-const LEAD_CRM_TIMEOUT  = 10;    // seconds
 const LEAD_SUCCESS_PATH = '/contacto/?enviado=1';
 const LEAD_MIN_SECONDS  = 3;     // a form posted faster than this was not typed
 const LEAD_MAX_LINKS    = 2;     // more links than this in the message = spam
@@ -84,7 +84,7 @@ function respond(bool $ok, bool $degraded, ?string $error = null, array $extra =
 }
 
 /**
- * Trimmed POST value, capped at the length VenderCRM accepts for that field.
+ * Trimmed POST value, capped at a length that suits the field.
  */
 function field(string $key, int $max): string
 {
@@ -105,12 +105,12 @@ function client_ip(): string
 
 /**
  * File-based rate limit: at most LEAD_RATE_MAX submissions per IP per window.
- * No database, so one small JSON file per IP hash under logs/rate/.
+ * No database, so one small JSON file per IP hash under logs/rate/ in the private folder.
  */
 function rate_limited(string $ip): bool
 {
-    $dir = ROOT_DIR . '/logs/rate';
-    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+    $dir = private_dir() . '/logs/rate';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
         return false;   // cannot track it — never block a real lead over this
     }
 
@@ -148,13 +148,14 @@ function rate_limited(string $ip): bool
 }
 
 /**
- * Append the lead to logs/leads.log. Always called, so there is a local record
- * even when the CRM accepted it.
+ * Append the lead to logs/leads.log in the private folder. Always called, so
+ * there is a local record even when Responde accepted it.
  */
 function log_lead(array $payload, string $outcome): void
 {
-    $dir = ROOT_DIR . '/logs';
-    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+    $dir = private_dir() . '/logs';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
+        error_log('Lead log folder is not writable');
         return;
     }
 
@@ -163,7 +164,9 @@ function log_lead(array $payload, string $outcome): void
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
     );
 
-    @file_put_contents($dir . '/leads.log', $line . "\n", FILE_APPEND | LOCK_EX);
+    if (@file_put_contents($dir . '/leads.log', $line . "\n", FILE_APPEND | LOCK_EX) === false) {
+        error_log('Lead log could not be written');
+    }
 }
 
 /**
@@ -335,7 +338,7 @@ $phone = field('phone', 30);
 $digits = preg_replace('/\D+/', '', $phone) ?? '';
 
 /* Deliberately loose: local numbers run 7–10 digits and international ones up
-   to 15 (E.164). VenderCRM normalises the format; we only reject what plainly
+   to 15 (E.164). Responde normalises the format; we only reject what plainly
    cannot be a phone number. */
 if (strlen($digits) < 7 || strlen($digits) > 15) {
     respond(false, false, 'phone');
@@ -355,7 +358,7 @@ if (rate_limited(client_ip())) {
 }
 
 // --- 5. First-touch attribution ---------------------------------------------
-// Written by the CRM's vc-attribution.js when the CRM script is added; POST fields win.
+// Written by assets/js/analytics.js; POST fields win.
 $attr = [];
 if (!empty($_COOKIE['vc_attr'])) {
     $decoded = json_decode((string) $_COOKIE['vc_attr'], true);
@@ -372,9 +375,8 @@ foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
     }
 }
 
-// --- 6. Build the VenderCRM payload -----------------------------------------
-// Never send pipeline, stage, owner or tag: routing lives on the site record in
-// the CRM so it can be changed without a code deploy.
+// --- 6. Build the lead -------------------------------------------------------
+// lib/responde.php maps it to Responde's fields; the log keeps all of it.
 $formId     = field('form_id', 60) ?: 'contacto';
 $sourcePage = field('source_page', 2000) ?: '/';
 $need       = field('need', 100);
@@ -430,13 +432,6 @@ $fields = array_filter([
     'servicio'              => $serviceLabel,
     'valor'                 => (string) $lead['tier'],
     'resultado_herramienta' => $toolResult,
-    /* The crmTag travels as a FIELD, not as a top-level `tags` array. The
-       VenderCRM endpoint takes no tag/pipeline/stage/owner input by design
-       (vendercrm-lead-capture, "Never send pipeline, stage, owner or tag"):
-       routing lives on the site record in the CRM so it can change without a
-       deploy, and a leaked key cannot redirect leads. Carrying the tag on the
-       timeline gives the build plan what it is actually for — knowing what this
-       lead is — without handing the browser control of where it lands. */
     'etiqueta'              => (string) $lead['crmTag'],
 ]);
 
@@ -473,43 +468,24 @@ if ($fields !== []) {
 }
 
 // --- 7. Forward, or degrade gracefully --------------------------------------
-$crmUrl = cfg('VENDERCRM_URL');
-$apiKey = cfg('VENDERCRM_API_KEY');
+$body   = responde_body($payload);
+$result = responde_send($body, responde_key($idempotencyKey, $body));
 
-if ($crmUrl === null || $apiKey === null || !function_exists('curl_init')) {
-    log_lead($payload, 'degraded:not-configured');
-    notify_by_email($payload, 'degraded:not-configured');
-    respond(false, true, 'unavailable');
-}
-
-$ch = curl_init(rtrim($crmUrl, '/') . '/api/v1/leads');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => LEAD_CRM_TIMEOUT,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_HTTPHEADER     => [
-        'Content-Type: application/json',
-        'X-Api-Key: ' . $apiKey,
-    ],
-    CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
-]);
-
-$response = curl_exec($ch);
-$status   = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$curlErr  = curl_error($ch);
-curl_close($ch);
-
-/* 201 created, 200 idempotency replay — both are the system working. */
-if ($status === 201 || $status === 200) {
-    log_lead($payload, 'crm:' . $status);
-    notify_by_email($payload, 'crm:' . $status);
+if ($result['ok']) {
+    log_lead($payload, 'responde:201');
+    notify_by_email($payload, 'responde:201');
     respond(true, false, null, $leadResult);
 }
 
 /* Only the status belongs in the general error log. Lead data stays private. */
-error_log(sprintf('VenderCRM lead failed [%d]', $status));
-log_lead($payload, 'degraded:crm-' . ($status ?: 'unreachable'));
-notify_by_email($payload, 'degraded:crm-' . ($status ?: 'unreachable'));
+$outcome = 'degraded:responde-' . ($result['status'] ?: 'unreachable')
+         . ($result['error'] !== '' ? '-' . $result['error'] : '');
+error_log('Lead delivery failed: ' . $outcome);
+log_lead($payload, $outcome);
+notify_by_email($payload, $outcome);
+
+if ($result['error'] === 'invalid_phone') {
+    respond(false, false, 'phone');
+}
 
 respond(false, true, 'delivery');

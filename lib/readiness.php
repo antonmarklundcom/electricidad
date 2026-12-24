@@ -1,14 +1,33 @@
 <?php
 declare(strict_types=1);
 
-/** A configured CRM alone does not establish who may receive a visitor's data. */
+/**
+ * The form is open: switched on, a named operator, a working Responde setup and
+ * somewhere to keep the local lead log that survives a deploy.
+ */
 function contact_ready(): bool
 {
     return cfg('LEADS_ENABLED', '0') === '1'
         && cfg('OPERATOR_NAME') !== null
-        && cfg('VENDERCRM_URL') !== null
-        && cfg('VENDERCRM_API_KEY') !== null
-        && function_exists('curl_init');
+        && responde_configured()
+        && private_dir() !== null
+        && is_writable(private_dir());
+}
+
+/**
+ * The form is the only contact path: our phone and WhatsApp number are hidden
+ * everywhere. Depends on contact_ready(), so if the form ever closes the numbers
+ * come back instead of leaving the site without any way to reach us.
+ */
+function form_only(): bool
+{
+    return cfg('HIDE_PHONE', '0') === '1' && contact_ready();
+}
+
+/** Where "contact us" points: the form itself once it can send. */
+function contact_path(): string
+{
+    return contact_ready() ? '/contacto/#formulario' : '/contacto/';
 }
 
 function publication_ready(): bool

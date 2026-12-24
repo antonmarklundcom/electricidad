@@ -75,6 +75,28 @@ return [
         'close_menu' => 'Cerrar',
     ],
 
+    // Replaces the strings of the same key while the form is open (contact_ready()).
+    'form_open' => [
+        'cta.quote'       => 'Enviar consulta',
+        'cta.consult'     => 'Enviar consulta',
+        'cta.talk'        => 'Enviar mi consulta',
+        'pricing.cta'     => 'Enviar consulta',
+        'form.legend'     => 'Envíe su consulta',
+        'form.submit'     => 'Enviar consulta',
+        'form.phone'      => 'Su WhatsApp o teléfono',
+        'form.error_text' => 'No se confirmó la entrega. Sus datos siguen en el formulario: pruebe de nuevo en unos minutos.',
+        'contact.lead'    => 'Complete el formulario con el tema, la zona y un teléfono donde responderle.',
+        'segment.form_eyebrow' => 'Envíe su consulta',
+        'segment.form_lead'    => 'Cuéntenos qué necesita y dónde. Una consulta no confirma una visita ni un precio.',
+        'guide.delegate_title' => 'Envíe una consulta sobre este tema',
+        'guide.delegate_lead'  => 'Cuéntenos el tema y su zona.',
+        'guide.delegate_form_heading' => 'Envíe su consulta',
+        'cta_band.title'  => 'Envíe una consulta clara.',
+        'services_hub.unsure_text' => 'Cuéntenos el problema y la zona en el formulario, o empiece por las guías y las calculadoras.',
+        'home.unsure_text'         => 'Cuéntenos el problema y la zona en el formulario, o empiece por las guías y las calculadoras.',
+        'placeholder.action'       => 'Mientras tanto, envíenos su consulta con el formulario.',
+    ],
+
     'home' => [
         'eyebrow'   => 'Asunción y Gran Asunción',
         'h1_lead'   => 'Electricista en Asunción y Central: ',
@@ -204,6 +226,9 @@ return [
         'error_title'     => 'No pudimos enviar el formulario.',
         'error_text' => 'La entrega no se confirmó. Conserve su resumen; no hay una visita reservada.',
         'error_phone'     => 'Necesitamos un teléfono o WhatsApp válido para responderle.',
+        'error_name'      => 'Escriba su nombre.',
+        'error_email'     => 'Revise el correo: no parece válido.',
+        'error_rate'      => 'Ya recibimos varios envíos desde su conexión. Espere diez minutos y pruebe de nuevo.',
         'required'        => 'obligatorio',
         'thanks_next'     => 'Qué sigue',
         'thanks_whatsapp' => 'Si prefiere no esperar, escríbanos ahora por WhatsApp.',

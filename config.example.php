@@ -19,17 +19,24 @@ return [
     // (noindex, robots Disallow, empty sitemap) and '1' opens it.
     'PUBLICATION_READY' => '',
 
-    // Keep disabled until the operator and CRM receipt are verified.
+    // Contact form. It opens only when all of this is set AND the private folder
+    // exists (see private_dir() in lib/bootstrap.php). On the server these values
+    // belong in private/config.php next to the web root, never in the web root.
     'LEADS_ENABLED' => '0',
-    'OPERATOR_NAME' => '',
+    'OPERATOR_NAME' => '',                        // who receives the enquiries, shown to visitors
 
-    // VenderCRM (Sitios → this site). Missing values close intake. A runtime
-    // delivery failure preserves a private record but returns an honest error.
-    'VENDERCRM_URL'     => '',
-    'VENDERCRM_API_KEY' => '',
+    // '1' hides our phone and WhatsApp number everywhere. Set it only after a lead
+    // sent through the live form has arrived in Responde. No effect while the form is closed.
+    'HIDE_PHONE' => '0',
+
+    // Responde (responde.com.py): this site's own business and a key with only
+    // the contacts:write scope.
+    'RESPONDE_URL'         => 'https://responde.com.py/api/public/v1',
+    'RESPONDE_BUSINESS_ID' => '',
+    'RESPONDE_API_KEY'     => '',
 
     // Lead notification email through Resend (https://resend.com). Optional and
-    // independent of VenderCRM: when both values are set, every accepted lead is
+    // independent of Responde: when both values are set, every accepted lead is
     // also emailed to LEAD_NOTIFY_TO. LEAD_FROM must be an address on a domain
     // verified in the Resend dashboard (SPF + DKIM records in Hostinger DNS).
     'RESEND_API_KEY' => '',

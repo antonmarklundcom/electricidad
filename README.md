@@ -2,15 +2,12 @@
 
 PHP site with electrical-service information, four calculators and consultation preparation.
 The planned business model is quote mediation; no operating provider network has been confirmed.
-The 2026-10-05 review keeps intake closed until an operator and CRM receipt are verified.
-The owner confirmed `+595 992 279599` for WhatsApp on 2026-10-05. Every contact
-link includes the site, source page and topic; clicking opens an editable draft in WhatsApp.
+The owner confirmed `+595 992 279599` on 2026-10-05 and asked on 2026-12-23 to hide it and use the
+form instead; see "Opening the form".
 
 **Current handoff: [`docs/review-2026-10-05.md`](docs/review-2026-10-05.md).**
 With defaults, summaries stay in the browser and `/enviar.php` returns 503 without recording
-personal data. To activate intake, confirm the operator and privacy details, then configure
-`OPERATOR_NAME`, `LEADS_ENABLED=1`, and VenderCRM credentials. `contactVerified` in
-`content/site.php` separately controls phone/WhatsApp visibility. Indexing opened on
+personal data. `contactVerified` in `content/site.php` controls phone/WhatsApp visibility. Indexing opened on
 2026-12-23: `'published' => true` in `content/site.php` controls robots meta, robots.txt and the
 sitemap. `PUBLICATION_READY` in `config.php` overrides it (`0` hides the site). Merging to `main`
 normally deploys: Hostinger re-clones the web root, so a file that exists only on the server,
@@ -22,8 +19,28 @@ in `areaServed`; `/profesionales/` stays noindex until there are terms to offer.
 Windows release: `node deploy/minify-css.mjs`, then
 `python deploy/make-zip.py --date 2026-10-05`. Existing Linux build commands remain supported.
 Tests: `node tests/preparation.spec.mjs [base]`, `node tests/tools.spec.mjs [base]`,
-`node tests/routes-links.mjs [base]`, `node tests/intake.spec.mjs` (synthetic loopback CRM).
+`node tests/routes-links.mjs [base]`, `node tests/intake.spec.mjs` and `node tests/form-only.spec.mjs`
+(both start their own site and a fake Responde).
 Set `PHP_BINARY` if PHP is outside PATH.
+
+## Opening the form
+
+`/enviar.php` forwards each enquiry to Responde (`lib/responde.php`) and keeps a copy in the lead log.
+Settings and log live in `private/` **next to** the web root (`private/config.php`, `private/logs/`), because
+a deploy replaces the web root. The form opens only when that folder is writable and `LEADS_ENABLED=1`,
+`OPERATOR_NAME`, `RESPONDE_URL`, `RESPONDE_BUSINESS_ID` and `RESPONDE_API_KEY` are set. Order, each step
+with the owner's yes:
+
+1. Merge and check `/version.txt`. Nothing visible changes yet.
+2. Create `private/` (mode 700) and `private/config.php` (mode 600) with the values and `LEADS_ENABLED=0`.
+   Run `php deploy/responde-check.php`: it uses Responde's test mode, stores nothing and prints no secrets.
+3. Set `LEADS_ENABLED=1`: the form opens, the numbers are still shown. Send one approved test enquiry
+   through the live form and see it in Responde. Check that `private/logs/rate/` tells visitors apart:
+   the limit uses `REMOTE_ADDR`, which behind a CDN could be the same for everyone.
+4. Set `HIDE_PHONE=1`: every link, visible mention and structured-data entry with our number disappears.
+
+If the form closes for any reason, the numbers come back on their own. Undo: `HIDE_PHONE=0`.
+The "Compartir por WhatsApp" button of the calculators stays: it carries no number of ours.
 
 **Start with [`plan.md`](plan.md)**: status, launch checklist, how the site makes money.
 The template documentation (content model, deploy, verify) follows below.
@@ -245,14 +262,14 @@ place, so the repository keeps the readable source.
    web access. The lead handler writes there.
 4. hPanel → **PHP Configuration** → PHP **8.2**, with `curl` enabled.
 5. Check `https://<domain>/`, `/sitemap.xml` and `/robots.txt`, then submit a test lead and
-   confirm it reaches VenderCRM → **Contactos**.
+   confirm it reaches Responde (see "Opening the form").
 
 `config.php` values, all optional:
 
 | Key | Effect when empty |
 |---|---|
 | `SITE_URL` | canonical/OG URLs fall back to the request host |
-| `VENDERCRM_URL`, `VENDERCRM_API_KEY` | intake stays closed; no personal data is collected or logged |
+| `RESPONDE_BUSINESS_ID`, `RESPONDE_API_KEY`, `OPERATOR_NAME` | intake stays closed; no personal data is collected or logged |
 | `RESEND_API_KEY`, `LEAD_NOTIFY_TO`, `LEAD_FROM` | no lead notification email |
 | `GA4_ID`, `ADS_ID` | `assets/js/analytics.js` is a silent no-op |
 

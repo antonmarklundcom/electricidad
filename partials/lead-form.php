@@ -1,6 +1,6 @@
 <?php
 /**
- * The lead form. Posts to /enviar.php, which forwards to VenderCRM.
+ * The lead form. Posts to /enviar.php, which forwards to Responde.
  *
  * Progressive enhancement: this is an ordinary form. Without JS
  * it does a normal POST and enviar.php redirects to
@@ -31,7 +31,8 @@
 
 declare(strict_types=1);
 
-if (!contact_ready()) {
+/* /profesionales/ has no terms to offer yet, so its form never sends. */
+if (!contact_ready() || ($formId ?? '') === 'profesionales') {
     require ROOT_DIR . '/partials/contact-preparation.php';
     unset($formId, $formNeed, $formHeading, $formService, $formToolResult, $formSourcePage);
     return;
@@ -54,7 +55,7 @@ $sourcePage     = $formSourcePage ?? ($page['path'] ?? '/');
 
 $whatsapp = whatsapp_link($formLead['whatsappText']);
 
-/* One key per rendered form: a double-click or a retry replays it and VenderCRM
+/* One key per rendered form: a double-click or a retry replays it and Responde
    returns the original lead instead of creating a duplicate. */
 $idempotencyKey = bin2hex(random_bytes(16));
 
@@ -201,7 +202,11 @@ $utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content
 
   <p class="form-status form-status--error" data-form-error hidden role="alert">
     <strong><?= e(ui('form.error_title')) ?></strong>
-    <?= e(ui('form.error_text')) ?>
+    <span data-form-error-text
+          data-phone="<?= e(ui('form.error_phone')) ?>"
+          data-name="<?= e(ui('form.error_name')) ?>"
+          data-email="<?= e(ui('form.error_email')) ?>"
+          data-rate="<?= e(ui('form.error_rate')) ?>"><?= e(ui('form.error_text')) ?></span>
   </p>
 </form>
 <?php

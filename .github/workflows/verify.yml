@@ -83,6 +83,7 @@ jobs:
           node tests/tools.spec.mjs http://127.0.0.1:8080
           node tests/preparation.spec.mjs http://127.0.0.1:8080
           node tests/intake.spec.mjs
+          node tests/form-only.spec.mjs
           node tests/routes-links.mjs http://127.0.0.1:8080
           node tests/whatsapp.spec.mjs http://127.0.0.1:8080
 

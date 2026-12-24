@@ -1,9 +1,58 @@
 <?php
 /** Editorial review 2026-10-05. Scope for consultation, not an unverified offer. */
 declare(strict_types=1);
+
+$analytics = [
+    'h2' => 'Medición y registros técnicos',
+    'body' => [
+        'Google Analytics y Google Ads solo se cargan si el sitio tiene configurados sus identificadores. El sitio puede guardar una cookie local de atribución de la primera visita con parámetros de campaña.',
+        'El alojamiento puede registrar solicitudes técnicas, como dirección IP y páginas visitadas.',
+    ],
+];
+
+/* Shown only while the form can send. Each line describes what enviar.php does. */
+$openPrivacy = [
+    [
+        'h2' => 'Qué datos pide el formulario',
+        'body' => [
+            'Para responderle pedimos su nombre y un teléfono. El correo, el barrio, la ciudad, el tipo de inmueble y el mensaje son opcionales. No envíe documentos ni contraseñas.',
+            'Con la consulta se guardan la página desde la que escribió, el sitio desde el que llegó y, si vino por un anuncio, los datos de esa campaña. Si usó una calculadora y eligió adjuntar el resultado, también se envía.',
+        ],
+    ],
+    [
+        'h2' => 'Quién recibe su consulta',
+        'body' => [
+            'La recibe ' . cfg('OPERATOR_NAME', '') . ', responsable de sus datos en este sitio. Los usa para responder su consulta y darle seguimiento.',
+            'Las consultas se leen y se contestan en Responde (responde.com.py), el sistema de mensajes que usamos. El sitio guarda además una copia en un registro privado de su alojamiento, por si la entrega falla. Para frenar envíos automáticos guarda también un código derivado de su dirección IP.',
+        ],
+    ],
+    [
+        'h2' => 'Cuánto tiempo se guardan y cómo pedir que se borren',
+        'body' => [
+            'Los datos se conservan mientras sirvan para atender su consulta, o hasta que usted pida que los borremos.',
+            'Para ver, corregir o borrar sus datos, envíe el formulario de contacto con el mismo teléfono y escriba «Mis datos» en el mensaje.',
+        ],
+    ],
+    [
+        'h2' => 'Calculadoras',
+        'body' => [
+            'Las calculadoras funcionan en su navegador. Si comparte un resultado por WhatsApp, usted elige a quién y confirma el envío en ese servicio.',
+        ],
+    ],
+    $analytics,
+];
+if (contact_ready() && !form_only()) {
+    $openPrivacy[] = [
+        'h2' => 'WhatsApp',
+        'body' => [
+            'Los botones de WhatsApp abren un mensaje al número ' . site('whatsapp') . ' que usted puede editar antes de enviarlo. WhatsApp trata el mensaje según sus propias condiciones.',
+        ],
+    ];
+}
+
 return [
     '/privacidad/' => [
-        'sections' => [
+        'sections' => contact_ready() ? $openPrivacy : [
             [
                 'h2' => 'Resumen de consulta y WhatsApp',
                 'body' => [
@@ -19,13 +68,7 @@ return [
                     'Si se habilita, esta política indicará antes quién recibe la consulta, qué datos se piden, por cuánto tiempo se conservan y cómo solicitar el acceso o la eliminación.',
                 ],
             ],
-            [
-                'h2' => 'Medición y registros técnicos',
-                'body' => [
-                    'Google Analytics y Google Ads solo se cargan si el sitio tiene configurados sus identificadores. El sitio puede guardar una cookie local de atribución de la primera visita con parámetros de campaña.',
-                    'El alojamiento puede registrar solicitudes técnicas, como dirección IP y páginas visitadas.',
-                ],
-            ],
+            $analytics,
             [
                 'h2' => 'Responsable de los datos',
                 'body' => [

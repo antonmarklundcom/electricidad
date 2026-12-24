@@ -281,8 +281,8 @@ function jsonld_article(array $article, array $page): ?array
 function seo_jsonld(array $page): array
 {
     $blocks = [jsonld_organization()];
-    // A service provider has not yet been established.
-    if (!contact_ready()) {
+    // No service is claimed until coverage is confirmed.
+    if (!contact_ready() || (array) site('areaServed') === []) {
         $page['jsonld'] = array_values(array_filter($page['jsonld'] ?? [],
             static fn (array $block): bool => ($block['@type'] ?? '') !== 'Service'));
     }
