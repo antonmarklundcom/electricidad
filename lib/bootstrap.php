@@ -17,7 +17,20 @@ if (defined('ROOT_DIR')) {
 define('ROOT_DIR', dirname(__DIR__));
 
 /**
- * A configuration value, or $default when unset or blank.
+ * The folder for settings and lead logs, next to the web root and never inside it:
+ * Hostinger replaces the web root on a deploy, and nothing here can be served.
+ * Null while the folder does not exist. SITE_PRIVATE_DIR overrides it for tests.
+ */
+function private_dir(): ?string
+{
+    $dir = getenv('SITE_PRIVATE_DIR') ?: dirname(ROOT_DIR) . '/private';
+
+    return is_dir($dir) ? $dir : null;
+}
+
+/**
+ * A configuration value, or $default when unset or blank. Later files win:
+ * config.example.php, config.php in the web root, config.php in private_dir().
  */
 function cfg(string $key, ?string $default = null): ?string
 {
@@ -27,6 +40,10 @@ function cfg(string $key, ?string $default = null): ?string
         $defaults = require ROOT_DIR . '/config.example.php';
         $local    = is_file(ROOT_DIR . '/config.php') ? require ROOT_DIR . '/config.php' : [];
         $config   = array_merge($defaults, is_array($local) ? $local : []);
+
+        $private = private_dir() !== null ? private_dir() . '/config.php' : '';
+        $secret  = $private !== '' && is_file($private) ? require $private : [];
+        $config  = array_merge($config, is_array($secret) ? $secret : []);
     }
 
     $value = $config[$key] ?? '';
@@ -58,6 +75,7 @@ function content(string $name): array
 
 require_once ROOT_DIR . '/lib/helpers.php';
 require_once ROOT_DIR . '/lib/seo.php';
+require_once ROOT_DIR . '/lib/responde.php';
 require_once ROOT_DIR . '/lib/readiness.php';
 
 /**

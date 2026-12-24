@@ -108,7 +108,7 @@ require ROOT_DIR . '/partials/header.php';
         </ul>
       </div>
 
-      <div>
+      <div id="formulario">
         <?php
         $formId = 'contacto';
         require ROOT_DIR . '/partials/lead-form.php';

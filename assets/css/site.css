@@ -1573,7 +1573,8 @@ h3 {
 /* The header is sticky and ~77px tall, so an in-page jump (#servicios from the
    hero, #como-trabajamos from the hub) has to leave room for it or the heading
    lands underneath the bar. */
-section[id] {
+section[id],
+#formulario {
   scroll-margin-top: 92px;
 }
 
@@ -2689,6 +2690,7 @@ a.industries__item:focus-visible {
     font-size: var(--t-body);
     text-decoration: none;
   }
+  .quote-fab--full { width: 100%; }
 }
 
 .season-banner {

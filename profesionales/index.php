@@ -1,9 +1,8 @@
 <?php
 /**
  * Supply side of the marketplace: electricians and energy suppliers who want to
- * receive the leads this site generates. Its form reports source
- * 'profesionales' to VenderCRM so partner applications never mix with client
- * requests; the WhatsApp link carries its own prefill for the same reason.
+ * receive the leads this site generates. Its form only prepares a
+ * summary (partials/lead-form.php) until there are terms to offer; the WhatsApp link carries its own prefill for the same reason.
  */
 
 require __DIR__ . '/../lib/bootstrap.php';

@@ -23,7 +23,7 @@
  *                          reading about — never a generic "consulta gratis"
  *   nextStep      string[] 2–3 lines shown after submit: what to have ready.
  *                          This is the second touch; it is worth reading
- *   crmTag        string   lands on the VenderCRM timeline as fields.etiqueta —
+ *   crmTag        string   kept in the local lead log as fields.etiqueta —
  *                          see the note on tags in enviar.php
  *   nextLink      ?array   optional ['path' => ..., 'label' => ...] tool or guide
  *                          offered alongside the thank-you text. The path must

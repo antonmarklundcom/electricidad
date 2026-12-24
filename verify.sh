@@ -16,11 +16,10 @@
 #   4. no page renders a PHP warning
 #   5. every page has a title and a description, both unique site-wide, with the
 #      title under 60 characters
-#   6. enviar.php answers ok + degraded with no CRM key
+#   6. enviar.php answers 503 and stores nothing while the form is closed
 #   7. the lead value model: every service and tool has a record, every service
-#      page's form names its own service, a posted service reaches
-#      logs/leads.log as servicio + valor, the per-service thank-you renders on
-#      /contacto/?enviado=1&s=<slug>, and no wa.me link carries a generic message
+#      page's form names its own service, closed mode never shows a thank-you, and
+#      no wa.me link carries a generic message
 #   8. referential integrity across the content arrays: every slug a record
 #      points at exists
 #

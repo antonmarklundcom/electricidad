@@ -11,9 +11,9 @@ Prioridad:
    disponibilidad y canal de privacidad.
 2. Probar recepción del WhatsApp confirmado. Definir quién responde y qué puede
    atender. No se promete urgencia ni 24 horas.
-3. Para activar formulario: confirmar cuenta y destinatario real de VenderCRM,
-   privacidad, conservación y permisos de registros. Configurar `OPERATOR_NAME`,
-   `LEADS_ENABLED=1` y credenciales solo en el servidor; probar recepción autorizada.
+3. Para abrir el formulario: cuenta propia en Responde con su clave (solo `contacts:write`), nombre
+   del operador que verá el visitante y visto bueno del texto de `/privacidad/` (recepción, copia
+   local, conservación y borrado). Pasos en `README.md`, "Opening the form".
 4. Revisar tarifas, autogeneración, precios y supuestos en `facts-to-verify.md`.
    No hay financiación ni suscripción confirmada.
 5. Backup y staging Hostinger: Apache/.htaccess, privados, SSL, redirecciones,
@@ -23,5 +23,5 @@ Prioridad:
    `content/site.php`). Ciudades y `/profesionales/` siguen noindex; las ciudades quedan
    fuera del sitemap hasta añadir cobertura confirmada en `content/site.php`.
 
-PR normal por instrucción expresa de Anton, no draft. **El merge a `main` publica la web**: Hostinger vuelve a clonar
-el directorio y no conserva `config.php` ni `logs/`. Resolver eso antes de activar el formulario (punto 3).
+PR normal por instrucción expresa de Anton, no draft. **El merge a `main` publica la web** y puede
+reemplazar todo el directorio: la configuración y el registro de consultas van en `private/`, fuera de él.

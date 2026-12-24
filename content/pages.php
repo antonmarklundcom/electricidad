@@ -37,7 +37,9 @@ $pages = [
         'lead'        => '',
         'faq' => [
             ['q' => '¿Electricidad PY realiza los trabajos?', 'a' => 'Electricidad PY ofrece orientación, guías y calculadoras. No publica una red de prestadores ni una cobertura confirmada: el trabajo se acuerda directamente con el profesional que usted elija.'],
-            ['q' => '¿Preparar el resumen envía mis datos?', 'a' => 'No. El texto queda en su navegador, sin envío, cuenta ni reserva. Usted decide con quién compartirlo.'],
+            contact_ready()
+                ? ['q' => '¿Qué pasa cuando envío una consulta?', 'a' => 'La recibe ' . cfg('OPERATOR_NAME') . ' y le responde al teléfono que dejó. Enviar no reserva una visita ni confirma un precio.']
+                : ['q' => '¿Preparar el resumen envía mis datos?', 'a' => 'No. El texto queda en su navegador, sin envío, cuenta ni reserva. Usted decide con quién compartirlo.'],
             ['q' => '¿Hay atención urgente o 24 horas?', 'a' => 'No hay disponibilidad urgente ni atención 24 horas confirmada. No espere una respuesta de este sitio ante un riesgo inmediato.'],
             ['q' => '¿Las calculadoras dan un presupuesto?', 'a' => 'No. Producen estimaciones orientativas; un prestador debe evaluar el caso y confirmar equipos, instalación y precio.'],
             ['q' => '¿Hay cuotas o planes de mantenimiento?', 'a' => 'Hay información para preparar estas consultas. No se ofrecen créditos, cuotas ni contratos de mantenimiento con condiciones confirmadas.'],
@@ -99,7 +101,9 @@ $pages = [
 
     '/contacto/' => [
         'title'       => 'Contacto y presupuesto',
-        'description' => 'Prepare su consulta de electricidad: necesidad, ciudad y descripción. Conozca el estado de la atención y qué confirmar antes de contratar.',
+        'description' => contact_ready()
+            ? 'Envíe su consulta de electricidad con el formulario: necesidad, ciudad y teléfono. Vea qué confirmar antes de contratar.'
+            : 'Prepare su consulta de electricidad: necesidad, ciudad y descripción. Conozca el estado de la atención y qué confirmar antes de contratar.',
         'h1'          => '',
         'lead'        => '',
         'stub'        => false,
@@ -145,7 +149,9 @@ $pages = [
 
     '/privacidad/' => [
         'title'       => 'Política de privacidad',
-        'description' => 'Qué pasa con sus datos en electricidad.com.py: el resumen queda en su navegador, cómo funciona el contacto por WhatsApp y qué registra el alojamiento.',
+        'description' => contact_ready()
+            ? 'Qué pasa con sus datos en electricidad.com.py: qué pide el formulario, quién recibe su consulta, cómo pedir que la borremos y qué registra el alojamiento.'
+            : 'Qué pasa con sus datos en electricidad.com.py: el resumen queda en su navegador, cómo funciona el contacto por WhatsApp y qué registra el alojamiento.',
         'h1'          => 'Política de privacidad',
         'lead'        => 'Cómo tratamos los datos que nos confía.',
         'stub'        => false,
@@ -167,8 +173,8 @@ $pages = [
     // is excluded from the sitemap and from the route contract.
     '/404' => [
         'title'       => 'Página no encontrada',
-        'description' => 'No encontramos la página que buscaba. Vea nuestros servicios o escríbanos '
-                       . 'por WhatsApp y le indicamos dónde está lo que necesita.',
+        'description' => 'No encontramos la página que buscaba. Vea nuestros servicios las '
+                       . 'guías y calculadoras de electricidad.',
         'h1'          => 'No encontramos esta página',
         'lead'        => '',
         'stub'        => false,

@@ -2,8 +2,8 @@
 /**
  * The offline lead ledger.
  *
- *     php deploy/leads-to-csv.php logs/leads.log > leads.csv
- *     php deploy/leads-to-csv.php logs/leads.log --tier=A > tier-a.csv
+ *     php deploy/leads-to-csv.php ../private/logs/leads.log > leads.csv
+ *     php deploy/leads-to-csv.php ../private/logs/leads.log --tier=A > tier-a.csv
  *
  * Turns logs/leads.log — one JSON object per accepted lead, written by
  * enviar.php whether or not the CRM took it — into a CSV with one column per
@@ -40,7 +40,7 @@ foreach ($args as $arg) {
     }
 }
 
-$source ??= dirname(__DIR__) . '/logs/leads.log';
+$source ??= dirname(__DIR__, 2) . '/private/logs/leads.log';
 
 if (!is_file($source) || !is_readable($source)) {
     fwrite(STDERR, "Cannot read {$source}\n");

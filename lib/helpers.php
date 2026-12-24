@@ -60,7 +60,7 @@ function site(?string $key = null)
 {
     $site = content('site');
 
-    if (in_array($key, ['phone', 'whatsapp'], true) && empty($site['contactVerified'])) {
+    if (in_array($key, ['phone', 'whatsapp'], true) && (empty($site['contactVerified']) || form_only())) {
         return null;
     }
     return $key === null ? $site : ($site[$key] ?? null);
@@ -77,6 +77,10 @@ function site(?string $key = null)
 function ui(string $key, string $default = ''): string
 {
     $value = content('ui');
+    /* Copy that must change the moment the form can really send. */
+    if (isset($value['form_open'][$key]) && contact_ready()) {
+        return $value['form_open'][$key];
+    }
     foreach (explode('.', $key) as $segment) {
         if (!is_array($value) || !array_key_exists($segment, $value)) {
             return $default;
@@ -172,7 +176,7 @@ function whatsapp_link(?string $text = null): ?string
  */
 function contact_link(?string $text = null): string
 {
-    return whatsapp_link($text) ?? '/contacto/';
+    return whatsapp_link($text) ?? contact_path();
 }
 
 /**
