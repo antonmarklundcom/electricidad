@@ -15,8 +15,11 @@ return [
     // the sitemap. Falls back to the request host when empty.
     'SITE_URL' => '',
 
-    // Keep disabled until the operator, coverage and CRM receipt are verified.
-    'PUBLICATION_READY' => '0',
+    // Indexing. Empty follows 'published' in content/site.php; '0' hides the site
+    // (noindex, robots Disallow, empty sitemap) and '1' opens it.
+    'PUBLICATION_READY' => '',
+
+    // Keep disabled until the operator and CRM receipt are verified.
     'LEADS_ENABLED' => '0',
     'OPERATOR_NAME' => '',
 

@@ -110,7 +110,7 @@ $model = [
             'tier'         => 'B',
             'whatsappText' => 'Hola, quisiera presupuesto para cambiar o revisar el tablero eléctrico.',
             'nextStep'     => [
-                'Mándenos una foto del tablero abierto (sin tocar nada adentro).',
+                'Mándenos una foto del tablero cerrado, sin abrirlo ni tocar nada adentro.',
                 'Díganos cuántos aires acondicionados y equipos grandes tiene.',
             ],
             'crmTag'       => 'tablero-electrico-disyuntores',

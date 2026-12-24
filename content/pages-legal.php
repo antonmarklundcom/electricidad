@@ -5,31 +5,31 @@ return [
     '/privacidad/' => [
         'sections' => [
             [
-                'h2' => 'Modo de preparación',
+                'h2' => 'Resumen de consulta y WhatsApp',
                 'body' => [
-                    'El resumen de consulta se genera en su navegador. Esta versión no solicita nombre, teléfono, documentos ni dirección exacta, y no envía el contenido del resumen. El texto se pierde al recargar la página salvo que usted lo copie.',
+                    'El resumen de consulta se genera en su navegador. No solicita nombre, teléfono, documentos ni dirección exacta, y no envía el contenido del resumen. El texto se pierde al recargar la página salvo que usted lo copie.',
                     'Las calculadoras funcionan en el navegador. Si elige compartir un resultado por WhatsApp, usted decide el destinatario y confirma el envío en ese servicio.',
                     'Los botones de contacto abren WhatsApp con el número +595 992 279599 y un texto que identifica electricidad.com.py, la página y el tema elegido. Abrir el enlace no envía el mensaje: usted puede editarlo y decide si lo envía. WhatsApp trata el mensaje según sus propias condiciones.',
                 ],
             ],
             [
-                'h2' => 'Si se habilita la recepción de solicitudes',
+                'h2' => 'Formulario de solicitudes',
                 'body' => [
-                    'Antes de habilitar un formulario de envío se debe identificar al operador que recibe la consulta. Ese modo puede solicitar nombre, teléfono, necesidad y datos opcionales para responder, y enviarlos al CRM configurado por el operador.',
-                    'El servidor conserva registros privados de las solicitudes y un control de frecuencia. El responsable debe definir plazos de conservación, destinatarios y un canal de acceso o eliminación de datos antes de publicar la recepción.',
+                    'El envío de solicitudes por formulario está deshabilitado: este sitio no recibe ni guarda solicitudes por esa vía.',
+                    'Si se habilita, esta política indicará antes quién recibe la consulta, qué datos se piden, por cuánto tiempo se conservan y cómo solicitar el acceso o la eliminación.',
                 ],
             ],
             [
                 'h2' => 'Medición y registros técnicos',
                 'body' => [
-                    'La configuración incluye medición opcional y atribución de campañas. Sin identificadores configurados no se carga Google Analytics ni Google Ads. El sitio puede guardar una cookie local de atribución de la primera visita con parámetros de campaña.',
-                    'El alojamiento puede registrar solicitudes técnicas, como dirección IP y páginas visitadas. Deben confirmarse las condiciones de ese tratamiento con el operador y el alojamiento.',
+                    'Google Analytics y Google Ads solo se cargan si el sitio tiene configurados sus identificadores. El sitio puede guardar una cookie local de atribución de la primera visita con parámetros de campaña.',
+                    'El alojamiento puede registrar solicitudes técnicas, como dirección IP y páginas visitadas.',
                 ],
             ],
             [
-                'h2' => 'Estado de los datos del responsable',
+                'h2' => 'Responsable de los datos',
                 'body' => [
-                    'El responsable y su canal de privacidad todavía están pendientes de confirmación. Por eso el envío de solicitudes está deshabilitado en esta versión. No ingrese datos personales en el resumen de preparación.',
+                    'Todavía no se publicó un responsable ni un canal de privacidad propio, y por eso el envío de solicitudes está deshabilitado. No ingrese datos personales en el resumen de preparación.',
                 ],
             ],
         ],
@@ -37,9 +37,9 @@ return [
     '/terminos/' => [
         'sections' => [
             [
-                'h2' => 'Alcance de esta versión',
+                'h2' => 'Alcance del sitio',
                 'body' => [
-                    'Electricidad PY ofrece orientación, guías y calculadoras para preparar consultas. No hay una tienda, pagos, reservas, servicio de urgencias ni una red de prestadores confirmados desde esta versión.',
+                    'Electricidad PY ofrece orientación, guías y calculadoras para preparar consultas. No hay una tienda, pagos, reservas, servicio de urgencias ni una red de prestadores confirmada.',
                     'Las páginas de servicio describen temas y alcances para consultar, no una oferta de ejecución. Las páginas por ciudad no acreditan cobertura.',
                 ],
             ],
@@ -87,7 +87,7 @@ return [
                 'h2' => 'Una futura recepción de consultas',
                 'body' => [
                     'La propuesta del sitio contempla recibir consultas sobre electricidad y energía. Todavía no hay una red de prestadores, una tarifa por contactos ni un sistema de asignación confirmado.',
-                    'Esta versión no publica perfiles, matrículas ni promesas de trabajos. Las condiciones de una eventual colaboración deberán definirse antes de habilitar solicitudes.',
+                    'El sitio no publica perfiles, matrículas ni promesas de trabajos. Las condiciones de una eventual colaboración deberán definirse antes de habilitar solicitudes.',
                 ],
             ],
         ],

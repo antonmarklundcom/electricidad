@@ -10,9 +10,12 @@ link includes the site, source page and topic; clicking opens an editable draft 
 With defaults, summaries stay in the browser and `/enviar.php` returns 503 without recording
 personal data. To activate intake, confirm the operator and privacy details, then configure
 `OPERATOR_NAME`, `LEADS_ENABLED=1`, and VenderCRM credentials. `contactVerified` in
-`content/site.php` separately controls phone/WhatsApp visibility. `PUBLICATION_READY=0`
-keeps the preview noindex, robots disallowed and sitemap empty. Never enable it before the
-publication checklist is complete; zone pages additionally require confirmed coverage.
+`content/site.php` separately controls phone/WhatsApp visibility. Indexing opened on
+2026-12-23: `'published' => true` in `content/site.php` controls robots meta, robots.txt and the
+sitemap. `PUBLICATION_READY` in `config.php` overrides it (`0` hides the site). Merging to `main`
+deploys: Hostinger re-clones the web root each time, so a file that exists only on the server,
+`config.php` and `logs/` included, does not survive a deploy. Zone pages stay noindex until their city is
+in `areaServed`; `/profesionales/` stays noindex until there are terms to offer.
 
 Windows release: `node deploy/minify-css.mjs`, then
 `python deploy/make-zip.py --date 2026-10-05`. Existing Linux build commands remain supported.

@@ -32,6 +32,8 @@ return [
     // https://schema.org/LocalBusiness for the list ('LegalService',
     // 'Plumber', 'Dentist', 'AccountingService', …).
     'schemaType' => ['Organization'],
+    // Search engines may index the site. PUBLICATION_READY in config.php overrides it.
+    'published' => true, // Owner approved the launch on 2026-12-23.
     'businessRole' => 'Orientación y preparación de consultas',
     'contactVerified' => true, // Owner confirmed this number on 2026-10-05.
 

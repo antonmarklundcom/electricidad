@@ -7,11 +7,11 @@ return [
         'kind' => 'campana',
         'navLabel' => 'Temporada de cortes',
         'seoTitle' => 'Cortes de luz en verano: prepárese',
-        'metaDescription' => 'Temporada de cortes: información, temas eléctricos y servicios relacionados para preparar una consulta. Cobertura y atención pendientes de confirmación.',
+        'metaDescription' => 'Prepare su casa o negocio para los cortes de luz del verano: errores frecuentes con el generador, el tablero y las bajas de tensión, y qué consultar.',
         'hero' => [
             'eyebrow' => 'Antes del verano',
             'h1' => 'Prepare su casa o negocio para la temporada de cortes',
-            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la cobertura y la atención están pendientes de confirmación.',
+            'lead' => 'Temas para preparar una consulta de electricidad o energía según el inmueble y los equipos. El alcance, la zona y la atención se confirman con el prestador.',
         ],
         'leadSlug' => 'generadores',
         'bundle' => [
@@ -53,7 +53,7 @@ return [
         'faq' => [
             [
                 'q' => '¿Enviar una consulta confirma la atención?',
-                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Esta versión no tiene una red de atención verificada.',
+                'a' => 'No. La atención, la zona, el alcance, el precio y la fecha deben confirmarse con un prestador. Este sitio no tiene una red de atención verificada.',
             ],
         ],
     ],

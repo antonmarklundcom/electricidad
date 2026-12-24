@@ -73,11 +73,11 @@ $sections = [
                 . 'más amplio —dicroicas empotradas, tiras LED, iluminación exterior con '
                 . 'transformador— sí puede requerir revisar el circuito que las alimenta, sobre todo '
                 . 'en instalaciones antiguas pensadas para una carga distinta.',
-            'En esos casos conviene una evaluación previa, con presupuesto por WhatsApp antes de la '
-                . 'visita y materiales y mano de obra detallados por separado, para saber de '
+            'En esos casos conviene una evaluación previa, con '
+                . 'materiales y mano de obra detallados por separado en el presupuesto, para saber de '
                 . 'antemano qué parte del trabajo es la instalación eléctrica y qué parte es el '
                 . 'cambio de las lámparas en sí.',
-            'Esa misma visita sirve para confirmar si el dimmer o el controlador que ya tiene la '
+            'Esa evaluación también sirve para confirmar si el dimmer o el controlador que ya tiene la '
                 . 'casa es compatible con LED, porque no todos los reguladores de intensidad antiguos '
                 . 'funcionan bien con esta tecnología, y usar uno incompatible puede causar '
                 . 'parpadeo o acortar la vida de las lámparas nuevas.',

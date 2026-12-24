@@ -64,7 +64,7 @@ $sections = [
             ['title' => 'Inyección a la ANDE', 'text' => 'On-grid e híbrido pueden registrarse como '
                 . 'autogeneradores e inyectar excedentes a la red bajo la Ley 7599/2025, '
                 . 'reglamentada por el Decreto 6034/2026; el procedimiento y los montos los define la '
-                . 'reglamentación de la ANDE y nosotros coordinamos el trámite con el cliente. '
+                . 'reglamentación y conviene consultarlos con la ANDE antes de comprar. '
                 . 'Off-grid: no aplica, al no estar conectado a la red.'],
             ['title' => 'Ideal para', 'text' => 'On-grid: casa o comercio con buen servicio de la '
                 . 'ANDE que busca bajar la factura. Híbrido: quien además quiere seguir con luz '

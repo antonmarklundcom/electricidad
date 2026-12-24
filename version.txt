@@ -1,1 +1,1 @@
-live-check r20261118 electricidad
+live-check r20261223 electricidad

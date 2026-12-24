@@ -163,7 +163,7 @@ step "metadata"
 META=$(mktemp)
 while IFS=$'\t' read -r path expected; do
   [ "$expected" = "200" ] || continue
-  case "$path" in /robots.txt|/sitemap.xml) continue ;; esac
+  case "$path" in /robots.txt|/sitemap.xml|/version.txt) continue ;; esac
 
   html=$(curl -s "${BASE}${path}")
   title=$(printf '%s' "$html" | grep -oP '(?<=<title>).*?(?=</title>)' | head -1)
@@ -330,7 +330,7 @@ fi
 generic=0
 while IFS=$'\t' read -r path expected; do
   [ "$expected" = "200" ] || continue
-  case "$path" in /robots.txt|/sitemap.xml) continue ;; esac
+  case "$path" in /robots.txt|/sitemap.xml|/version.txt) continue ;; esac
 
   html=$(curl -s "${BASE}${path}")
   bad=$(printf '%s' "$html" \

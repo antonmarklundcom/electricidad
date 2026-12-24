@@ -19,9 +19,9 @@ Prioridad:
 5. Backup y staging Hostinger: Apache/.htaccess, privados, SSL, redirecciones,
    extensiones PHP, logs, proxy y CRM. El límite usa `REMOTE_ADDR`; confirmar
    proxy antes de confiar en cabeceras reenviadas.
-6. `PUBLICATION_READY=1` solo después de las comprobaciones. El paquete entregado
-   tiene noindex, robots Disallow y sitemap vacío. Ciudades siguen noindex y
+6. Indexación abierta el 2026-12-23 por decisión de Anton (`published` en
+   `content/site.php`). Ciudades y `/profesionales/` siguen noindex; las ciudades quedan
    fuera del sitemap hasta añadir cobertura confirmada en `content/site.php`.
 
-PR normal por instrucción expresa de Anton, no draft. Merge no publica la web.
-No subir directamente este paquete cerrado a producción sin completar la lista.
+PR normal por instrucción expresa de Anton, no draft. **El merge a `main` publica la web**: Hostinger vuelve a clonar
+el directorio y no conserva `config.php` ni `logs/`. Resolver eso antes de activar el formulario (punto 3).
