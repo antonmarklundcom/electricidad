@@ -75,11 +75,11 @@ return [
         'navLabel' => 'Instalación residencial',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Electricista a domicilio en Asunción',
+        'seoTitle' => 'Instalación eléctrica domiciliaria',
         'metaDescription' => 'Instalación eléctrica en casa nueva o reforma: tablero, circuitos, tomas y puesta a tierra. Qué debe incluir el trabajo y qué datos preparar.',
         'hero' => [
             'eyebrow' => 'Servicios',
-            'h1' => 'Electricista a domicilio en Asunción y Central',
+            'h1' => 'Instalación eléctrica domiciliaria: qué debe incluir',
             'h2' => 'Alcance y condiciones a confirmar con un prestador.',
             'lead' => 'Una vivienda nueva o una reforma requiere definir ambientes, equipos y circuitos antes de cotizar. Prepare un plano o una lista de necesidades.',
         ],
@@ -160,7 +160,7 @@ return [
         'navLabel' => 'Tablero y disyuntores',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Cambio de tablero eléctrico y disyuntores',
+        'seoTitle' => 'Tablero eléctrico: cambio y disyuntores',
         'metaDescription' => 'Cuándo cambiar el tablero eléctrico, qué protecciones lleva y qué incluye el trabajo: disyuntores por circuito, diferencial, rotulado y pruebas.',
         'hero' => [
             'eyebrow' => 'Servicios',
@@ -243,7 +243,7 @@ return [
         'navLabel' => 'Cortocircuitos y fallas',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Reparación de cortocircuitos en Asunción',
+        'seoTitle' => 'Cortocircuito y fallas eléctricas en casa',
         'metaDescription' => 'Cortocircuitos, fugas y sobrecargas: cómo describir la falla sin tocar nada, qué incluye el diagnóstico y qué queda fuera de la reparación.',
         'hero' => [
             'eyebrow' => 'Servicios',
@@ -324,7 +324,7 @@ return [
         'navLabel' => 'Puesta a tierra',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Instalación de puesta a tierra Asunción',
+        'seoTitle' => 'Puesta a tierra y jabalina eléctrica',
         'metaDescription' => 'Puesta a tierra: para qué sirve la jabalina, qué se verifica en una instalación existente y qué preguntar antes de contratar el trabajo.',
         'hero' => [
             'eyebrow' => 'Servicios',
@@ -405,7 +405,7 @@ return [
         'navLabel' => 'Aire acondicionado',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Instalación eléctrica aire acondicionado',
+        'seoTitle' => 'Aire acondicionado: conexión eléctrica',
         'metaDescription' => 'Circuito propio para el aire acondicionado: sección de cable, disyuntor y capacidad del tablero según los BTU. Qué incluye y qué preguntar.',
         'hero' => [
             'eyebrow' => 'Servicios',
@@ -490,7 +490,7 @@ return [
         'navLabel' => 'Iluminación LED',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Instalación de iluminación LED Asunción',
+        'seoTitle' => 'Instalación de iluminación y focos LED',
         'metaDescription' => 'Pasar la iluminación a LED en casa o en un local: qué se revisa en bocas y llaves, qué incluye el trabajo y qué datos ayudan a cotizar.',
         'hero' => [
             'eyebrow' => 'Servicios',
@@ -658,7 +658,7 @@ return [
         'navLabel' => 'Instalación comercial',
         'cluster' => 'electricista',
         'parent' => null,
-        'seoTitle' => 'Electricista para locales y comercios',
+        'seoTitle' => 'Instalación eléctrica para comercios',
         'metaDescription' => 'Instalación eléctrica para un local o comercio: circuitos por tipo de carga, monofásico o trifásico y qué equipos no pueden quedar sin luz.',
         'hero' => [
             'eyebrow' => 'Servicios',

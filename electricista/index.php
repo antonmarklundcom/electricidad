@@ -11,6 +11,7 @@ $page = [
     'title'       => $meta['title'],
     'description' => $meta['description'],
     'path'        => '/electricista/',
+    'faq'         => $meta['faq'] ?? [],
     'breadcrumbs' => [['label' => ui('nav.zones'), 'path' => '/electricista/']],
 ];
 
@@ -29,17 +30,6 @@ require ROOT_DIR . '/partials/header.php';
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <ul class="zone-grid">
-        <?php foreach (nav('zonas') as $hubZona): ?>
-          <li><a class="zone-link" href="<?= e($hubZona['path']) ?>">Electricista en <?= e($hubZona['label']) ?></a></li>
-        <?php endforeach; ?>
-        <?php unset($hubZona); ?>
-      </ul>
-    </div>
-  </section>
-
   <?php if (!empty($meta['sections'])): ?>
     <section class="section section--surface">
       <div class="container stack">
@@ -55,6 +45,25 @@ require ROOT_DIR . '/partials/header.php';
       </div>
     </section>
   <?php endif; ?>
+
+  <section class="section">
+    <div class="container">
+      <h2>Información por ciudad</h2>
+      <ul class="zone-grid mt-4">
+        <?php foreach (nav('zonas') as $hubZona): ?>
+          <li><a class="zone-link" href="<?= e($hubZona['path']) ?>">Electricista en <?= e($hubZona['label']) ?></a></li>
+        <?php endforeach; ?>
+        <?php unset($hubZona); ?>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <?php $faqItems = $page['faq']; ?>
+      <?php require ROOT_DIR . '/partials/faq.php'; ?>
+    </div>
+  </section>
 
   <?php require ROOT_DIR . '/partials/cta-band.php'; ?>
 </main>

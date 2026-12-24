@@ -95,11 +95,11 @@ return [
         'navLabel' => 'Generadores',
         'cluster' => 'energia',
         'parent' => null,
-        'seoTitle' => 'Generadores eléctricos en Paraguay',
+        'seoTitle' => 'Generadores de luz para casa y comercio',
         'metaDescription' => 'Generador para casa o comercio: qué equipos respaldar, cómo se define la potencia en kVA, transferencia automática o manual y qué incluye instalarlo.',
         'hero' => [
             'eyebrow' => 'Energía de respaldo',
-            'h1' => 'Generadores con transferencia automática',
+            'h1' => 'Generadores de luz para casa y comercio',
             'h2' => 'Alcance y condiciones a confirmar con un prestador.',
             'lead' => 'Enumere qué equipos quiere respaldar y durante cuánto tiempo. La selección y la instalación del generador requieren una evaluación del lugar.',
         ],

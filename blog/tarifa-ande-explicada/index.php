@@ -97,6 +97,11 @@ $faq = [
 
 $toolLink = [
     [
+        'path'  => '/guias/factura-ande-consulta-nis/',
+        'label' => 'Consulte su factura con el NIS',
+        'text'  => 'Dónde encontrar el número y qué canales oficiales de la ANDE usar.',
+    ],
+    [
         'path'  => '/herramientas/consumo-electrico/',
         'label' => 'Estime su consumo mensual',
         'text'  => 'Sume los artefactos de su casa y vea en qué faja cae.',

@@ -106,10 +106,13 @@ $faq = [
 ];
 
 $toolLink = [
+    [
     'path'  => '/herramientas/que-ups-necesito/',
     'label' => 'Vea qué equipo evita estos sustos',
     'text'  => 'Revise si un estabilizador o un UPS le conviene para los equipos que más sufren con '
              . 'los picos al volver la luz.',
+    ],
+    ['path' => '/guias/reclamo-ande-electrodomesticos-quemados/', 'label' => '¿Se quemó un aparato?', 'text' => 'Qué pide la ANDE para reclamar por un electrodoméstico dañado y qué casos no cubre.'],
 ];
 
 require ROOT_DIR . '/templates/article.php';

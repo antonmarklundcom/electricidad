@@ -13,7 +13,8 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib/bootstrap.php';
 
-$today = date('Y-m-d', (int) filemtime(ROOT_DIR . '/content/pages.php'));
+/* File times change with every deploy, so lastmod comes from the content itself. */
+$updated = (string) site('contentUpdated');
 $urls  = [];
 
 foreach (content('pages') as $path => $meta) {
@@ -41,8 +42,8 @@ foreach (nav('tools') as $tool) {
     $urls[] = ['loc' => url($tool['path']), 'changefreq' => 'monthly', 'priority' => '0.7'];
 }
 
-foreach (nav('guias') as $guide) {
-    $urls[] = ['loc' => url($guide['path']), 'changefreq' => 'monthly', 'priority' => '0.6'];
+foreach (content('guias') as $guide) {
+    $urls[] = ['loc' => url($guide['path']), 'lastmod' => $guide['lastReviewed'], 'changefreq' => 'monthly', 'priority' => '0.6'];
 }
 
 foreach (content('blog') as $article) {
@@ -70,7 +71,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
 <?php foreach ($urls as $url): ?>
   <url>
     <loc><?= e($url['loc']) ?></loc>
-    <lastmod><?= e($url['lastmod'] ?? $today) ?></lastmod>
+    <lastmod><?= e($url['lastmod'] ?? $updated) ?></lastmod>
     <changefreq><?= e($url['changefreq']) ?></changefreq>
     <priority><?= e($url['priority']) ?></priority>
   </url>
