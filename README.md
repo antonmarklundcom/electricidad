@@ -13,8 +13,10 @@ personal data. To activate intake, confirm the operator and privacy details, the
 `content/site.php` separately controls phone/WhatsApp visibility. Indexing opened on
 2026-12-23: `'published' => true` in `content/site.php` controls robots meta, robots.txt and the
 sitemap. `PUBLICATION_READY` in `config.php` overrides it (`0` hides the site). Merging to `main`
-deploys: Hostinger re-clones the web root each time, so a file that exists only on the server,
-`config.php` and `logs/` included, does not survive a deploy. Zone pages stay noindex until their city is
+normally deploys: Hostinger re-clones the web root, so a file that exists only on the server,
+`config.php` and `logs/` included, does not survive a deploy. The merge of 2026-12-23 did not trigger it:
+check `/version.txt` after a merge and, if it is still old, run `git fetch origin main` and
+`git checkout --detach <merge SHA>` in the site's web root over SSH. Zone pages stay noindex until their city is
 in `areaServed`; `/profesionales/` stays noindex until there are terms to offer.
 
 Windows release: `node deploy/minify-css.mjs`, then
