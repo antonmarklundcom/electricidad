@@ -15,7 +15,9 @@ const crm=createServer(async(req,res)=>{
   assert.equal(req.url,'/api/v1/leads');assert.equal(req.headers['x-api-key'],'synthetic-only');
   received.push(JSON.parse(body));res.writeHead(crmStatus,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:crmStatus===201}));
 });
-const post=async(extra={},headers={})=>fetch(base+'/enviar.php',{method:'POST',headers:{Accept:'application/json',Origin:base,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({name:'Synthetic fixture',phone:'0981000999',service:'paneles-solares',value_tier:'C',ciudad:'Luque',urgencia:'hoy',inmueble:'comercio',idempotency_key:'fixture-unique',...extra}),redirect:'manual'});
+// Read every body: Node's fetch can crash when php -S closes a connection with unread data.
+const drained=async pending=>{const r=await pending;const text=await r.text();return {ok:r.ok,status:r.status,headers:r.headers,json:async()=>JSON.parse(text)};};
+const post=async(extra={},headers={})=>drained(fetch(base+'/enviar.php',{method:'POST',headers:{Accept:'application/json',Origin:base,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({name:'Synthetic fixture',phone:'0981000999',service:'paneles-solares',value_tier:'C',ciudad:'Luque',urgencia:'hoy',inmueble:'comercio',idempotency_key:'fixture-unique',...extra}),redirect:'manual'}));
 let checks=0;
 try {
   await cp(root,temp,{recursive:true,filter:src=>!['.git','tests','dist','docs','prompts','logs','config.php'].includes(src.slice(root.length+1).split(sep)[0])});
@@ -23,7 +25,7 @@ try {
   await new Promise(r=>crm.listen(8877,'127.0.0.1',r));
   child=spawn(php,['-S','127.0.0.1:8876','router.php'],{cwd:temp,stdio:'ignore',windowsHide:true});
   child.on('error',e=>{console.error(e);});
-  for(let i=0;i<50;i++){try{if((await fetch(base+'/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+  for(let i=0;i<50;i++){try{if((await drained(fetch(base+'/'))).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   let response=await post({phone:'123'});assert.equal(response.status,422);assert.equal((await response.json()).error,'phone');checks+=2;
   response=await post({name:''});assert.equal((await response.json()).error,'name');checks++;
   response=await post({email:'invalid'});assert.equal((await response.json()).error,'email');checks++;
