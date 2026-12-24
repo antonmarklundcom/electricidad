@@ -21,7 +21,7 @@ export async function fixtureSite(port,settings) {
   const child=spawn(php,['-S','127.0.0.1:'+port,'router.php'],{cwd:web,env,stdio:'ignore',windowsHide:true});
   const base='http://127.0.0.1:'+port;
   let up=false;
-  for(let i=0;i<80&&!up;i++){try{up=(await fetch(base+'/version.txt')).ok;}catch{}if(!up)await new Promise(r=>setTimeout(r,100));}
+  for(let i=0;i<80&&!up;i++){try{const r=await fetch(base+'/version.txt');await r.arrayBuffer();up=r.ok;}catch{}if(!up)await new Promise(r=>setTimeout(r,100));}
   assert.ok(up,'the test site did not start on '+port);
   return {base,web,priv,configure,async close(){
     child.kill();await new Promise(r=>child.exitCode!==null||child.signalCode?r():child.once('exit',r));

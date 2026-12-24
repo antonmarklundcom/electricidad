@@ -8,13 +8,15 @@ import { mockResponde, KEY } from './mock-responde.mjs';
 import { fixtureSite, php } from './fixture-site.mjs';
 
 const settings={LEADS_ENABLED:'1',OPERATOR_NAME:'Synthetic test operator',RESPONDE_URL:'http://127.0.0.1:8877/api/public/v1',RESPONDE_BUSINESS_ID:'biz_test',RESPONDE_API_KEY:KEY};
+// Read every body: Node's fetch can crash when php -S closes a connection with unread data.
+const drained=async pending=>{const r=await pending;const text=await r.text();return {ok:r.ok,status:r.status,headers:r.headers,json:async()=>JSON.parse(text)};};
 let crm,site,checks=0;
 const ok=(value,message)=>{assert.ok(value,message);checks++;};
 const is=(a,b,message)=>{assert.equal(a,b,message);checks++;};
 try {
   crm=await mockResponde(8877);site=await fixtureSite(8876,settings);
   const base=site.base;const log=join(site.priv,'logs','leads.log');
-  const post=(extra={},headers={})=>fetch(base+'/enviar.php',{method:'POST',headers:{Accept:'application/json',Origin:base,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({name:'Synthetic fixture',phone:'0981000999',message:'Caso sintético',service:'paneles-solares',value_tier:'C',ciudad:'Luque',urgencia:'hoy',inmueble:'comercio',source_page:'/servicios/paneles-solares/',idempotency_key:'fixture-unique',...extra}),redirect:'manual'});
+  const post=(extra={},headers={})=>drained(fetch(base+'/enviar.php',{method:'POST',headers:{Accept:'application/json',Origin:base,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({name:'Synthetic fixture',phone:'0981000999',message:'Caso sintético',service:'paneles-solares',value_tier:'C',ciudad:'Luque',urgencia:'hoy',inmueble:'comercio',source_page:'/servicios/paneles-solares/',idempotency_key:'fixture-unique',...extra}),redirect:'manual'}));
   const refused=async(extra,headers)=>(await (await post(extra,headers)).json()).error;
   const freshRate=()=>rm(join(site.priv,'logs','rate'),{recursive:true,force:true});
 
